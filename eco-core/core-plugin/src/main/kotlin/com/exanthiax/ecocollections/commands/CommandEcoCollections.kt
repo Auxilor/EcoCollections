@@ -18,10 +18,13 @@ object CommandEcoCollections : PluginCommand(
             .addSubcommand(SubcommandUnlock)
             .addSubcommand(SubcommandReload)
             .addSubcommand(SubcommandLeaderboard)
+            .addSubcommand(SubcommandOpen)
     }
 
     override fun onExecute(sender: CommandSender, args: List<String>) {
-        sender.sendMessage(StringUtils.format("&eEcoCollections &7- Subcommands: give, set, reset, unlock, reload, leaderboard"))
+        sender.sendMessage(StringUtils.format(
+                "&eEcoCollections &7- Subcommands: give, set, reset, unlock, reload, leaderboard, open"
+            ))
     }
 
     override fun tabComplete(sender: CommandSender, args: List<String>): List<String> {
