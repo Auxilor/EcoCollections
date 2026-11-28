@@ -9,4 +9,5 @@ gui:
     - "&7Slay monsters and hostile mobs."
     - ""
     - "&8Click to view collections"
+  hidden: false # (Optional) Leave the group out of the collections menu; open it with /collections <group>.
 permission: "" # The permission required for the collection.

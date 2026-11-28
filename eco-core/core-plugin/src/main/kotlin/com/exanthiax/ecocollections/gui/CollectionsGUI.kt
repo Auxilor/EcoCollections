@@ -24,11 +24,15 @@ import org.bukkit.entity.Player
 
 object CollectionsGUI {
 
+    /**
+     * Opens the collections menu. Hidden groups are left out, and when only one group is left
+     * it opens straight away instead.
+     */
     fun open(player: Player) {
-        val groups = CollectionGroups.values()
+        val groups = CollectionGroups.values().filterNot { it.isHidden }
 
         when {
-            groups.isEmpty() -> {
+            CollectionGroups.values().isEmpty() -> {
                 val syntheticGroup = createSyntheticDefaultGroup()
                 GroupGUI.open(player, syntheticGroup, bypassMode = true)
             }
@@ -62,7 +66,7 @@ object CollectionsGUI {
         val rows = plugin.configYml.getInt("gui.collections.rows")
 
         val visibleGroups = CollectionGroups.values().filter {
-            it.permission.isEmpty() || player.hasPermission(it.permission)
+            !it.isHidden && it.canAccess(player)
         }
         val maxPage = visibleGroups.maxOfOrNull { it.guiPage }?.coerceAtLeast(1) ?: 1
 
