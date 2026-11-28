@@ -78,6 +78,17 @@ gui:
     - "&8Click to view collections"
 ```
 
+### Hiding a group
+
+Set `gui.hidden: true` to leave a group out of the main Collections menu. The group still loads, and its collections still count. Players reach it only through `/collections <group>`, or `/ecocollections open <player> <group>` from the console, an NPC or another menu. Its menu has no **Back** button, because the main menu doesn't list it.
+
+```yaml
+gui:
+  hidden: true # Defaults to false
+```
+
+If every group but one is hidden, `/collections` opens that visible group straight away, the same as a server with only one group.
+
 :::info Manual collect mode
 With [manual collect mode](plugin-config#manual-collect-mode) on, the group menu is where players hand items in: right-click a collection to submit one item, shift + right-click to submit all of them, or use the **Collect All** button to submit for every unlocked collection in the group at once. Nothing changes in the group config itself; the button is styled under `gui.group.collect-all` in `config.yml`.
 :::
@@ -85,7 +96,7 @@ With [manual collect mode](plugin-config#manual-collect-mode) on, the group menu
 :::tip Troubleshooting
 - **Group not showing up?** Check the file is in `groups/`, the ID has no capitals or hyphens, and you ran `/ecocollections reload`.
 - **Group is empty?** A group only shows collections whose `group` field matches its ID. Confirm at least one collection points at it.
-- **Players can't see the group?** Clear the `permission` field, or grant players the node you set.
+- **Players can't see the group?** Clear the `permission` field, or grant players the node you set. Also check `gui.hidden` isn't `true`.
 :::
 
 <hr/>
