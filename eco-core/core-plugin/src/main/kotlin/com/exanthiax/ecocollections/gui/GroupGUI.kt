@@ -34,6 +34,10 @@ import com.willfp.eco.core.gui.getSlotLocations
 
 object GroupGUI {
 
+    /**
+     * Opens [group]'s menu. The Back button is left off in [bypassMode] and for hidden groups,
+     * since the collections menu doesn't list them.
+     */
     fun open(player: Player, group: CollectionGroup, bypassMode: Boolean = false, page: Int = 1) {
         val titleTemplate = plugin.configYml.getString("gui.group.title")
             .replace("%group_name%", group.name)
@@ -61,7 +65,7 @@ object GroupGUI {
                 addPage(page) {
                     setMask(plugin.configYml, "gui.group")
 
-                    if (!bypassMode) {
+                    if (!bypassMode && !group.isHidden) {
                         addComponent(
                             ConfigButton(
                                 plugin.configYml.getSubsection("gui.group.back"),

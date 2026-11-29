@@ -53,6 +53,8 @@ commands:
   already-unlocked: "&e%player%&c's &e%collection% &cis already unlocked."
   no-such-collection: "&cNo collection with id &e%id%&c."
   no-such-player: "&cNo player with name &e%name%&c."
+  no-such-group: "&cNo group with id &e%id%&c."
+  group-no-permission: "&e%player% &cdoesn't have permission to open &e%group%&c."
 
 groups:
   uncategorized-name: "&7Uncategorized"

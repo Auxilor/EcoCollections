@@ -40,6 +40,7 @@ permissions:
       ecocollections.command.reload: true
       ecocollections.command.leaderboard: true
       ecocollections.command.top: true
+      ecocollections.command.open: true
 
   ecocollections.command.collections:
     description: Allows the use of /collections.
@@ -64,6 +65,9 @@ permissions:
     default: op
   ecocollections.command.leaderboard:
     description: Allows the use of /ecocollections leaderboard.
+    default: op
+  ecocollections.command.open:
+    description: Allows the use of /ecocollections open.
     default: op
   ecocollections.command.top:
     description: Allows the use of /collections top.
