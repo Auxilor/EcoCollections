@@ -25,11 +25,11 @@ import org.bukkit.entity.Player
 object CollectionsGUI {
 
     /**
-     * Opens the collections menu. Hidden groups are left out, and when only one group is left
-     * it opens straight away instead.
+     * Opens the collections menu. Hidden groups and groups [player] cannot access are left out,
+     * and when only one group is left it opens straight away instead.
      */
     fun open(player: Player) {
-        val groups = CollectionGroups.values().filterNot { it.isHidden }
+        val groups = CollectionGroups.values().filter { !it.isHidden && it.canAccess(player) }
 
         when {
             CollectionGroups.values().isEmpty() -> {
