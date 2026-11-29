@@ -87,7 +87,7 @@ gui:
   hidden: true # Defaults to false
 ```
 
-If every group but one is hidden, `/collections` opens that visible group straight away, the same as a server with only one group.
+If a player can see only one group, because every other group is hidden or needs a permission they do not have, `/collections` opens that group straight away, the same as a server with only one group.
 
 :::info Manual collect mode
 With [manual collect mode](plugin-config#manual-collect-mode) on, the group menu is where players hand items in: right-click a collection to submit one item, shift + right-click to submit all of them, or use the **Collect All** button to submit for every unlocked collection in the group at once. Nothing changes in the group config itself; the button is styled under `gui.group.collect-all` in `config.yml`.
