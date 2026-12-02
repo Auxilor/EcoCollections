@@ -10,7 +10,7 @@ import com.exanthiax.ecocollections.collections.canGainCollectionProgress
 import com.exanthiax.ecocollections.groups.CollectionGroup
 import com.exanthiax.ecocollections.plugin
 import org.bukkit.entity.Player
-import wiki.ecohub.data.playerbase.leaderboard.LeaderboardRank
+import wiki.ecohub.modules.leaderboards.LeaderboardRank
 import wiki.ecohub.game.entity.toDispatcher
 import wiki.ecohub.game.item.Items
 import wiki.ecohub.game.sound.PlayableSound

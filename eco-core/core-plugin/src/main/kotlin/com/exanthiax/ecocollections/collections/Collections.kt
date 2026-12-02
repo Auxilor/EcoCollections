@@ -4,7 +4,7 @@ import com.exanthiax.ecocollections.plugin
 import wiki.ecohub.config.Config
 import wiki.ecohub.config.category.RegistrableCategory
 import wiki.ecohub.core.plugin.EcoPlugin
-import wiki.ecohub.data.playerbase.leaderboard.LeaderboardEntry
+import wiki.ecohub.modules.leaderboards.LeaderboardEntry
 
 object Collections : RegistrableCategory<Collection>("collection", "collections") {
     fun getTop(position: Int): LeaderboardEntry? {

@@ -3,7 +3,7 @@ package com.exanthiax.ecocollections.commands
 import com.exanthiax.ecocollections.collections.Collections
 import org.bukkit.command.CommandSender
 import wiki.ecohub.core.command.CommandBuilder
-import wiki.ecohub.data.playerbase.leaderboard.Leaderboard
+import wiki.ecohub.modules.leaderboards.Leaderboard
 import wiki.ecohub.ui.text.StringUtils
 import java.util.logging.Level
 import com.exanthiax.ecocollections.plugin as ecoCollections
