@@ -26,7 +26,7 @@ internal fun CommandBuilder<CommandSender>.openCommand() = subcommand(
                 reject(message("commands.group-no-permission", "player" to target.name, "group" to group.name))
             }
 
-            target.runOwned { GroupGUI.open(target, group) }
+            target.runOwned(plugin) { GroupGUI.open(target, group) }
         }
     }
 

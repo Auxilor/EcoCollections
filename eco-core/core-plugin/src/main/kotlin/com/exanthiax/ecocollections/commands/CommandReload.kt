@@ -16,7 +16,7 @@ internal fun CommandBuilder<CommandSender>.reloadCommand() = subcommand(
     permission = "ecocollections.command.reload"
 ) {
     executes {
-        Bukkit.getServer().runGlobal {
+        Bukkit.getServer().runGlobal(plugin) {
             sender.sendMessage(
                 plugin.langYml.getPrefix() +
                     plugin.langYml

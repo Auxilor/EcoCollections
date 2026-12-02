@@ -50,7 +50,7 @@ private fun CommandContext<CommandSender>.unlock() {
         return
     }
 
-    onlineTarget.runOwned {
+    onlineTarget.runOwned(plugin) {
         val key = if (onlineTarget.forceUnlockCollection(collection)) {
             "commands.unlock-success"
         } else {

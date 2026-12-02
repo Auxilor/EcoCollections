@@ -23,7 +23,7 @@ internal fun CommandBuilder<CommandSender>.giveCommand() = subcommand(
             val target = onlineTarget(args[0])
             val collection = collection(args[1].lowercase())
 
-            target.runOwned {
+            target.runOwned(plugin) {
                 target.giveCollectionCount(collection, amount)
                 sender.sendMessage(
                     message(
