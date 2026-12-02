@@ -2,6 +2,8 @@ package com.exanthiax.ecocollections.commands
 
 import com.exanthiax.ecocollections.collections.Collection
 import com.exanthiax.ecocollections.collections.Collections
+import com.exanthiax.ecocollections.groups.CollectionGroup
+import com.exanthiax.ecocollections.groups.CollectionGroups
 import org.bukkit.Bukkit
 import org.bukkit.OfflinePlayer
 import org.bukkit.entity.Player
@@ -57,7 +59,13 @@ internal fun CommandContext<*>.collection(id: String): Collection =
     Collections.getByID(id)
         ?: reject(plugin.langYml.getString("commands.no-such-collection").replace(oldValue = "%id%", newValue = id))
 
+internal fun CommandContext<*>.group(id: String): CollectionGroup =
+    CollectionGroups.getByID(id)
+        ?: reject(plugin.langYml.getString("commands.no-such-group").replace(oldValue = "%id%", newValue = id))
+
 private fun CommandContext<*>.noSuchPlayer(name: String): String =
     plugin.langYml.getString("commands.no-such-player").replace(oldValue = "%name%", newValue = name)
 
 internal fun collectionIds(): List<String> = Collections.values().map { it.id }
+
+internal fun groupIds(): List<String> = CollectionGroups.values().map { it.id }

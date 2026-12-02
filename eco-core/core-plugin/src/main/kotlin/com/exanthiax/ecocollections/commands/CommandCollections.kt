@@ -1,7 +1,9 @@
 package com.exanthiax.ecocollections.commands
 
 import com.exanthiax.ecocollections.EcoCollectionsPlugin
+import com.exanthiax.ecocollections.groups.CollectionGroups
 import com.exanthiax.ecocollections.gui.CollectionsGUI
+import com.exanthiax.ecocollections.gui.GroupGUI
 import org.bukkit.entity.Player
 import wiki.ecohub.core.command.command
 
@@ -12,6 +14,27 @@ internal fun EcoCollectionsPlugin.collectionsCommand() = command(
     topCommand()
 
     executes {
-        CollectionsGUI.open(sender as? Player ?: fail("not-player"))
+        val player = sender as? Player ?: fail("not-player")
+        val groupId = args.firstOrNull() ?: return@executes CollectionsGUI.open(player)
+
+        replying {
+            val group = group(groupId.lowercase())
+
+            if (!group.canAccess(player)) {
+                fail("no-permission")
+            }
+
+            GroupGUI.open(player, group)
+        }
+    }
+
+    completes {
+        val player = sender as? Player
+
+        if (args.size != 1 || player == null) {
+            emptyList()
+        } else {
+            CollectionGroups.values().filter { it.canAccess(player) }.map { it.id }
+        }
     }
 }

@@ -14,10 +14,11 @@ internal fun EcoCollectionsPlugin.ecoCollectionsCommand() = command(
     unlockCommand()
     reloadCommand()
     leaderboardCommand()
+    openCommand()
 
     executes {
         sender.sendMessage(
-            StringUtils.format("&eEcoCollections &7- Subcommands: give, set, reset, unlock, reload, leaderboard")
+            StringUtils.format("&eEcoCollections &7- Subcommands: give, set, reset, unlock, reload, leaderboard, open")
         )
     }
 }
