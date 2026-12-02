@@ -24,10 +24,8 @@ internal fun CommandBuilder<CommandSender>.topCommand() = subcommand(
     permission = "ecocollections.command.top"
 ) {
     executes {
-        replying {
-            val collection = Collections.getByID(args.getOrNull(0))
-            sendTop(collection, pageOf(collection))
-        }
+        val collection = Collections.getByID(args.getOrNull(0))
+        sendTop(collection, pageOf(collection))
     }
 
     completes {

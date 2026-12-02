@@ -17,7 +17,7 @@ internal fun CommandBuilder<CommandSender>.unlockCommand() = subcommand(
     permission = "ecocollections.command.unlock"
 ) {
     executes {
-        replying { unlock() }
+        unlock()
     }
 
     completes {

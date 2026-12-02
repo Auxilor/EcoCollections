@@ -15,9 +15,11 @@ internal fun EcoCollectionsPlugin.collectionsCommand() = command(
 
     executes {
         val player = sender as? Player ?: fail("not-player")
-        val groupId = args.firstOrNull() ?: return@executes CollectionsGUI.open(player)
+        val groupId = args.firstOrNull()
 
-        replying {
+        if (groupId == null) {
+            CollectionsGUI.open(player)
+        } else {
             val group = group(groupId.lowercase())
 
             if (!group.canAccess(player)) {

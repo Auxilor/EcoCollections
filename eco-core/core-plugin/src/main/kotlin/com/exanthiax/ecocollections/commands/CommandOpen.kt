@@ -14,20 +14,18 @@ internal fun CommandBuilder<CommandSender>.openCommand() = subcommand(
     permission = "ecocollections.command.open"
 ) {
     executes {
-        replying {
-            if (args.size < 2) {
-                reject("&cUsage: /ecocollections open <player> <group>")
-            }
-
-            val target = onlineTarget(args[0])
-            val group = group(args[1].lowercase())
-
-            if (!group.canAccess(target)) {
-                reject(message("commands.group-no-permission", "player" to target.name, "group" to group.name))
-            }
-
-            target.runOwned(plugin) { GroupGUI.open(target, group) }
+        if (args.size < 2) {
+            reject("&cUsage: /ecocollections open <player> <group>")
         }
+
+        val target = onlineTarget(args[0])
+        val group = group(args[1].lowercase())
+
+        if (!group.canAccess(target)) {
+            reject(message("commands.group-no-permission", "player" to target.name, "group" to group.name))
+        }
+
+        target.runOwned(plugin) { GroupGUI.open(target, group) }
     }
 
     completes {

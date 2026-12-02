@@ -13,24 +13,22 @@ internal fun CommandBuilder<CommandSender>.leaderboardCommand() = subcommand(
     permission = "ecocollections.command.leaderboard"
 ) {
     executes {
-        replying {
-            if (args.firstOrNull()?.lowercase() != "refresh") {
-                reject("&cUsage: /ecocollections leaderboard refresh [collection]")
-            }
-
-            val collection = args.getOrNull(1)?.let { collection(it.lowercase()) }
-            val refreshed = collection?.let { listOf(it) } ?: Collections.values()
-
-            (refreshed.map { it.leaderboard } + ecoCollections.totalsLeaderboard).forEach { it?.refreshLogged() }
-
-            val reply = if (collection == null) {
-                "&aRefreshed all leaderboards."
-            } else {
-                "&aRefreshed leaderboard for &e${collection.name}&a."
-            }
-
-            sender.sendMessage(StringUtils.format(reply))
+        if (args.firstOrNull()?.lowercase() != "refresh") {
+            reject("&cUsage: /ecocollections leaderboard refresh [collection]")
         }
+
+        val collection = args.getOrNull(1)?.let { collection(it.lowercase()) }
+        val refreshed = collection?.let { listOf(it) } ?: Collections.values()
+
+        (refreshed.map { it.leaderboard } + ecoCollections.totalsLeaderboard).forEach { it?.refreshLogged() }
+
+        val reply = if (collection == null) {
+            "&aRefreshed all leaderboards."
+        } else {
+            "&aRefreshed leaderboard for &e${collection.name}&a."
+        }
+
+        sender.sendMessage(StringUtils.format(reply))
     }
 
     completes {

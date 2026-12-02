@@ -1,7 +1,9 @@
 package com.exanthiax.ecocollections.commands
 
 import com.exanthiax.ecocollections.EcoCollectionsPlugin
+import com.exanthiax.ecocollections.collections.Collections
 import wiki.ecohub.core.command.command
+import wiki.ecohub.core.command.reloadSubcommand
 import wiki.ecohub.ui.text.StringUtils
 
 internal fun EcoCollectionsPlugin.ecoCollectionsCommand() = command(
@@ -12,7 +14,11 @@ internal fun EcoCollectionsPlugin.ecoCollectionsCommand() = command(
     setCommand()
     resetCommand()
     unlockCommand()
-    reloadCommand()
+    reloadSubcommand(
+        "ecocollections.command.reload",
+        "count" to { Collections.values().size },
+        key = "commands.reloaded"
+    )
     leaderboardCommand()
     openCommand()
 

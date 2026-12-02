@@ -14,26 +14,24 @@ internal fun CommandBuilder<CommandSender>.giveCommand() = subcommand(
     permission = "ecocollections.command.give"
 ) {
     executes {
-        replying {
-            if (args.size < AMOUNT_ARGS) {
-                reject("&cUsage: /ecocollections give <player> <collection> <amount>")
-            }
+        if (args.size < AMOUNT_ARGS) {
+            reject("&cUsage: /ecocollections give <player> <collection> <amount>")
+        }
 
-            val amount = args[2].toDoubleOrNull() ?: reject("&cInvalid amount: ${args[2]}")
-            val target = onlineTarget(args[0])
-            val collection = collection(args[1].lowercase())
+        val amount = args[2].toDoubleOrNull() ?: reject("&cInvalid amount: ${args[2]}")
+        val target = onlineTarget(args[0])
+        val collection = collection(args[1].lowercase())
 
-            target.runOwned(plugin) {
-                target.giveCollectionCount(collection, amount)
-                sender.sendMessage(
-                    message(
-                        "commands.give-success",
-                        "amount" to amount.toLong().toString(),
-                        "player" to target.name,
-                        "collection" to collection.name
-                    )
+        target.runOwned(plugin) {
+            target.giveCollectionCount(collection, amount)
+            sender.sendMessage(
+                message(
+                    "commands.give-success",
+                    "amount" to amount.toLong().toString(),
+                    "player" to target.name,
+                    "collection" to collection.name
                 )
-            }
+            )
         }
     }
 

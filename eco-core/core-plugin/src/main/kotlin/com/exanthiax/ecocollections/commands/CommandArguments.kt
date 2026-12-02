@@ -11,27 +11,6 @@ import wiki.ecohub.core.command.CommandContext
 import wiki.ecohub.ui.text.StringUtils
 
 /**
- * Thrown by [reject] to stop a command with a message that is not a lang key.
- */
-internal class CommandRejection(val reply: String) : RuntimeException(reply, null, false, false)
-
-/**
- * Stop the command and send [message], colour codes translated.
- */
-internal fun reject(message: String): Nothing = throw CommandRejection(StringUtils.format(message))
-
-/**
- * Run [block], sending the message of any [reject] it calls.
- */
-internal inline fun CommandContext<*>.replying(block: () -> Unit) {
-    try {
-        block()
-    } catch (rejection: CommandRejection) {
-        sender.sendMessage(rejection.reply)
-    }
-}
-
-/**
  * The lang string [key] with [replacements], colour codes translated.
  */
 internal fun CommandContext<*>.message(key: String, vararg replacements: Pair<String, String>): String =

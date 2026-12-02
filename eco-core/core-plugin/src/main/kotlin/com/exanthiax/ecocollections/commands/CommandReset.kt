@@ -11,7 +11,7 @@ internal fun CommandBuilder<CommandSender>.resetCommand() = subcommand(
     permission = "ecocollections.command.reset"
 ) {
     executes {
-        replying { reset() }
+        reset()
     }
 
     completes {

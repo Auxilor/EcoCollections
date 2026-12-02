@@ -19,41 +19,39 @@ internal fun CommandBuilder<CommandSender>.setCommand() = subcommand(
     permission = "ecocollections.command.set"
 ) {
     executes {
-        replying {
-            val mode = args.getOrNull(0)?.lowercase()
+        val mode = args.getOrNull(0)?.lowercase()
 
-            if (args.size <= VALUE_INDEX || mode !in listOf("count", "tier")) {
-                reject(USAGE)
-            }
+        if (args.size <= VALUE_INDEX || mode !in listOf("count", "tier")) {
+            reject(USAGE)
+        }
 
-            val target = knownTarget(args[1])
-            val collection = collection(args[2].lowercase())
-            val value = args[VALUE_INDEX]
-            val playerName = target.name ?: args[1]
+        val target = knownTarget(args[1])
+        val collection = collection(args[2].lowercase())
+        val value = args[VALUE_INDEX]
+        val playerName = target.name ?: args[1]
 
-            if (mode == "count") {
-                val amount = value.toDoubleOrNull() ?: reject("&cInvalid amount: $value")
-                target.setCollectionCount(collection, amount)
-                sender.sendMessage(
-                    message(
-                        "commands.set-success",
-                        "amount" to amount.toLong().toString(),
-                        "player" to playerName,
-                        "collection" to collection.name
-                    )
+        if (mode == "count") {
+            val amount = value.toDoubleOrNull() ?: reject("&cInvalid amount: $value")
+            target.setCollectionCount(collection, amount)
+            sender.sendMessage(
+                message(
+                    "commands.set-success",
+                    "amount" to amount.toLong().toString(),
+                    "player" to playerName,
+                    "collection" to collection.name
                 )
-            } else {
-                val tier = value.toIntOrNull() ?: reject("&cInvalid tier: $value")
-                target.setCollectionTier(collection, tier)
-                sender.sendMessage(
-                    message(
-                        "commands.settier-success",
-                        "tier" to tier.toString(),
-                        "player" to playerName,
-                        "collection" to collection.name
-                    )
+            )
+        } else {
+            val tier = value.toIntOrNull() ?: reject("&cInvalid tier: $value")
+            target.setCollectionTier(collection, tier)
+            sender.sendMessage(
+                message(
+                    "commands.settier-success",
+                    "tier" to tier.toString(),
+                    "player" to playerName,
+                    "collection" to collection.name
                 )
-            }
+            )
         }
     }
 
