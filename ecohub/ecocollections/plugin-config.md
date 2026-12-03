@@ -8,6 +8,8 @@ sidebar_position: 5
 ## Default config.yml
 
 ```yaml
+# EcoCollections main config
+
 collections:
   # Worlds where collections are disabled (count is not gained, GUI still works)
   disabled-worlds: []
@@ -20,23 +22,21 @@ collections:
 
   # On plugin load, scan every count-method and log a warning if mine_block or
   # break_block is used without an explicit `player_placed` filter. The plugin
-  # itself does not enforce filters; this only emits warnings.
+  # itself does not enforce filters — this only emits warnings.
   warn-on-missing-dupe-filter: true
 
-  # Manual collect mode: players submit items in the GUI instead of gaining count automatically
   manual-collect-mode:
-    # If true, players do not gain collection count automatically, and the
-    # `count-methods` option in every collection file is ignored. Players instead
-    # right-click a collection in the group GUI to consume matching items from
-    # their inventory and gain count.
+    # If true, players do not gain collection count automatically,
+    # and the 'count-methods' option in each collection file is ignored.
+    # Players will be able to click on the item in the GUI to consume the item and get a count.
     enabled: false
-    # If true, players cannot submit more items than the collection's final tier requires.
+    # If true, players cannot submit more items than the collection's max tier requires.
     prevent-over-count: true
 
 # GUI
 gui:
   collections:
-    title: "&8Collections (%page%/%max_page%)" # Supports %page% and %max_page%
+    title: "&8Collections (%page%/%max_page%)" # Supports %page% and %max_page% placeholders
     rows: 6
     mask:
       materials:
@@ -49,22 +49,30 @@ gui:
         - "111111111"
         - "111111111"
     close:
-      material: "barrier"
+      item: barrier
       name: "&cClose"
       location:
         row: 6
         column: 5
       locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
     prev-page:
-      item: arrow name:"&fPrevious Page"
-      item-inactive: gray_stained_glass_pane name:"&7Previous Page" # Shown on the first page
+      item:
+        active: arrow
+        inactive: gray_stained_glass_pane
+      name:
+        active: "&fPrevious Page"
+        inactive: "&7Previous Page"
       location:
         row: 6
         column: 4
       locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
     next-page:
-      item: arrow name:"&fNext Page"
-      item-inactive: gray_stained_glass_pane name:"&7Next Page" # Shown on the last page
+      item:
+        active: arrow
+        inactive: gray_stained_glass_pane
+      name:
+        active: "&fNext Page"
+        inactive: "&7Next Page"
       location:
         row: 6
         column: 6
@@ -77,7 +85,7 @@ gui:
     custom-slots: []
 
   group:
-    title: "&8%group_name% (%page%/%max_page%)" # Supports %group_name%, %page% and %max_page%
+    title: "&8%group_name% (%page%/%max_page%)" # Supports %group_name%, %page% and %max_page% placeholders
     rows: 6
     mask:
       materials:
@@ -90,30 +98,36 @@ gui:
         - "111111111"
         - "111111111"
     back:
-      material: "arrow"
+      item: arrow
       name: "&fBack"
       location:
         row: 6
         column: 1
       locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
     prev-page:
-      item: arrow name:"&fPrevious Page"
-      item-inactive: gray_stained_glass_pane name:"&7Previous Page"
+      item:
+        active: arrow
+        inactive: gray_stained_glass_pane
+      name:
+        active: "&fPrevious Page"
+        inactive: "&7Previous Page"
       location:
         row: 6
         column: 4
       locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
     next-page:
-      item: arrow name:"&fNext Page"
-      item-inactive: gray_stained_glass_pane name:"&7Next Page"
+      item:
+        active: arrow
+        inactive: gray_stained_glass_pane
+      name:
+        active: "&fNext Page"
+        inactive: "&7Next Page"
       location:
         row: 6
         column: 6
       locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
-    # Only shown when collections.manual-collect-mode.enabled is true.
-    # Submits every matching item for every unlocked collection in the group at once.
     collect-all:
-      material: "chest"
+      item: chest
       name: "&aCollect All"
       location:
         row: 6
@@ -127,7 +141,7 @@ gui:
     custom-slots: []
 
   detail:
-    title: "&8%collection_name% Collection (%page%/%max_page%)" # Supports %collection_name%, %page% and %max_page%
+    title: "&8%collection_name% Collection (%page%/%max_page%)" # Supports %collection_name%, %page% and %max_page% placeholders
     rows: 6
     mask:
       materials:
@@ -195,21 +209,29 @@ gui:
           - "%rewards%"
     buttons:
       prev-page:
-        item: arrow name:"&fPrevious Page"
-        item-inactive: gray_stained_glass_pane name:"&7Previous Page"
+        item:
+          active: arrow
+          inactive: gray_stained_glass_pane
+        name:
+          active: "&fPrevious Page"
+          inactive: "&7Previous Page"
         location:
           row: 6
           column: 4
         locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
       next-page:
-        item: arrow name:"&fNext Page"
-        item-inactive: gray_stained_glass_pane name:"&7Next Page"
+        item:
+          active: arrow
+          inactive: gray_stained_glass_pane
+        name:
+          active: "&fNext Page"
+          inactive: "&7Next Page"
         location:
           row: 6
           column: 6
         locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
       back:
-        material: "barrier"
+        item: barrier
         name: "&fCollections"
         location:
           row: 6
@@ -217,7 +239,7 @@ gui:
         locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
       rank:
         enabled: true
-        material: "player_head"
+        item: player_head
         name: "&7Your Ranking"
         location:
           row: 6
@@ -238,7 +260,7 @@ gui:
     show-locked-collections: true
     # The icon used in place of the collection's normal icon when locked.
     icon:
-      material: "iron_bars" # Any item ID eco's parser accepts
+      item: iron_bars   # any item id eco's parser accepts
       name: "&7&l? ? ?"
       lore:
         - "&8Locked"
@@ -294,8 +316,6 @@ messages:
       sound: entity_experience_orb_pickup
       pitch: 1.0
       volume: 1.0
-  # Sent every time a player gains count, including outside manual collect mode.
-  # Supports %amount% in lang.yml.
   count-up:
     enabled: false
     chat: true
@@ -305,8 +325,6 @@ messages:
       sound: entity_experience_orb_pickup
       pitch: 1.0
       volume: 1.0
-  # Sent when a manual collect attempt is refused (disabled world, creative/spectator,
-  # AFK, or unmet collection `conditions`)
   manual-collect-denied:
     enabled: false
     chat: true
@@ -316,7 +334,6 @@ messages:
       sound: entity_villager_no
       pitch: 1.0
       volume: 1.0
-
 ```
 
 ## Manual collect mode
@@ -347,9 +364,9 @@ Items are taken from the main inventory only, and the GUI reopens on the same pa
 A player gains nothing if they are in a `disabled-world`, in creative or spectator, AFK (with `prevent-while-afk`), or fail the collection's `conditions`. Enable `messages.manual-collect-denied` so they get told why instead of seeing a click do nothing.
 :::
 
-### Related lang.yml keys
+### Related language file keys
 
-Manual collect mode adds these to `lang.yml`:
+Manual collect mode adds these to the language file (`lang/<language>.yml`, `lang/english.yml` by default):
 
 ```yaml
 messages:

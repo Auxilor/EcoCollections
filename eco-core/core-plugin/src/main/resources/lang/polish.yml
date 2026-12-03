@@ -1,0 +1,171 @@
+# Polish text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  prefix: "&f[&6EcoCollections&f] "
+  no-permission: "&cNie masz do tego uprawnień!"
+  not-player: "&cTej komendy może użyć tylko gracz!"
+  tier-up:
+    chat: "&6&lNOWY POZIOM KOLEKCJI! &r&f%collection_name% &7→ &e%tier_numeral%"
+    title: "&6&l%collection_name%"
+    subtitle: "&fPoziom &e%previous_tier_numeral% &7➜ &e%tier_numeral%"
+  complete:
+    chat: "&6&lKOLEKCJA NA MAKS! &r&f%collection_name%"
+    title: "&6&lMAKS!"
+    subtitle: "&f%collection_name%"
+    broadcast: "&6%player% &fukończył kolekcję %collection_name%&f!"
+  unlock:
+    chat: "&a&lODBLOKOWANO! &r&fMożesz teraz rozwijać &e%collection_name%&f."
+    title: "&a&lOdblokowano"
+    subtitle: "&f%collection_name%"
+  count-up:
+    chat: "&aDodano &e%amount% &ado &e%collection_name%&a."
+    title: "&e%collection_name%"
+    subtitle: "&a+%amount%"
+  manual-collect-denied:
+    chat: "&cNie możesz teraz zbierać przedmiotów."
+    title: "&cZbieranie odrzucone"
+    subtitle: "&7Nie spełniono warunków"
+
+placeholders:
+  completed-true: "&aTak"
+  completed-false: "&cNie"
+  unlocked-true: "&aTak"
+  unlocked-false: "&cNie"
+  max-tier: "&6MAKS"
+  locked-name: "&7&l? ? ?"
+  unlock-requirement-line: "&8» &7%requirement%"
+
+top-line-format: "&7%rank%. &f%player% &7- &e%value%"
+
+top:
+  empty-position: "&7—"
+  totals-name: "&eŁączne poziomy"
+  format:
+    - "&8▬▬▬▬ &6Ranking: %collection% &8▬▬▬▬"
+    - "%lines%"
+
+commands:
+  reloaded: "Przeładowano w %time%ms! Wczytano kolekcje: %count%."
+  give-success: "&aDodano &e%amount% &ado kolekcji &e%collection% &agracza &e%player%&a."
+  set-success: "&aUstawiono licznik &e%collection% &agracza &e%player%&a na &e%amount%&a."
+  settier-success: "&aUstawiono poziom &e%collection% &agracza &e%player%&a na &e%tier%&a."
+  reset-success: "&aZresetowano kolekcję &e%collection% &agracza &e%player%&a."
+  unlock-success: "&aOdblokowano &e%collection% &adla &e%player%&a."
+  unlock-cancelled: "&cOdblokowanie &e%collection% &cdla &e%player% &czostało anulowane przez inny plugin."
+  already-unlocked: "&e%collection% &cgracza &e%player%&c jest już odblokowana."
+  no-such-collection: "&cBrak kolekcji o ID &e%id%&c."
+  no-such-player: "&cBrak gracza o nazwie &e%name%&c."
+  no-such-group: "&cBrak grupy o ID &e%id%&c."
+  group-no-permission: "&e%player% &cnie ma uprawnień, aby otworzyć &e%group%&c."
+
+groups:
+  uncategorized-name: "&7Bez kategorii"
+  default-group-name: "&7Kolekcje"
+  progress: "&7Postęp: &e%maxed%&7/&e%total% &7na maks"
+
+leaderboard-rank-exact: "&7Twoja pozycja: &e#%rank%"
+leaderboard-rank-percent: "&7Twoja pozycja: &eTop %percent%%"
+leaderboard-rank-unranked: "&7Twoja pozycja: &8Brak"
+
+lore:
+  manual-collect-one:
+    - "&7PPM: zbierz jeden"
+  manual-collect-all:
+    - "&7Shift + PPM: zbierz wszystko"
+
+configs:
+  config:
+    gui:
+      collections:
+        title: "&8Kolekcje (%page%/%max_page%)"
+        close:
+          name: "&cZamknij"
+        prev-page:
+          name:
+            active: "&fPoprzednia strona"
+            inactive: "&7Poprzednia strona"
+        next-page:
+          name:
+            active: "&fNastępna strona"
+            inactive: "&7Następna strona"
+      group:
+        back:
+          name: "&fWróć"
+        prev-page:
+          name:
+            active: "&fPoprzednia strona"
+            inactive: "&7Poprzednia strona"
+        next-page:
+          name:
+            active: "&fNastępna strona"
+            inactive: "&7Następna strona"
+        collect-all:
+          name: "&aZbierz wszystko"
+      detail:
+        title: "&8Kolekcja %collection_name% (%page%/%max_page%)"
+        progression-slots:
+          completed:
+            name: "&6Poziom %tier_numeral% &8- &6&lMAKS"
+            lore:
+              - "&7Wymaga: &e%required% &7przedmiotów"
+              - "&6&lKolekcja ukończona!"
+              - ""
+              - "&7Nagrody:"
+              - "%rewards%"
+          reached:
+            name: "&aPoziom %tier_numeral%"
+            lore:
+              - "&7Wymaga: &e%required% &7przedmiotów"
+              - "&a&lUkończono"
+              - ""
+              - "&7Nagrody:"
+              - "%rewards%"
+          in-progress:
+            name: "&ePoziom %tier_numeral%"
+            lore:
+              - "&7Wymaga: &e%required% &7przedmiotów"
+              - "&7Postęp: &e%count%&7/&e%required% &8(&e%percent%%&8)"
+              - ""
+              - "&7Nagrody:"
+              - "%rewards%"
+          locked:
+            name: "&7Poziom %tier_numeral%"
+            lore:
+              - "&7Wymaga: &e%required% &7przedmiotów"
+              - ""
+              - "&7Nagrody:"
+              - "%rewards%"
+        buttons:
+          prev-page:
+            name:
+              active: "&fPoprzednia strona"
+              inactive: "&7Poprzednia strona"
+          next-page:
+            name:
+              active: "&fNastępna strona"
+              inactive: "&7Następna strona"
+          back:
+            name: "&fKolekcje"
+          rank:
+            name: "&7Twoja pozycja"
+      locked:
+        icon:
+          lore:
+            - "&8Zablokowana"
+            - ""
+            - "&7Wymagania odblokowania:"
+            - "%unlock_requirements%"
+            - ""
+            - "&cNie odblokowałeś jeszcze tej kolekcji."
