@@ -8,6 +8,7 @@ import org.bukkit.Bukkit
 import org.bukkit.OfflinePlayer
 import org.bukkit.entity.Player
 import wiki.ecohub.core.command.CommandContext
+import wiki.ecohub.game.entity.player.findKnownPlayer
 import wiki.ecohub.ui.text.StringUtils
 
 /**
@@ -23,16 +24,8 @@ internal fun CommandContext<*>.message(key: String, vararg replacements: Pair<St
 internal fun CommandContext<*>.onlineTarget(name: String): Player =
     Bukkit.getPlayer(name) ?: reject(noSuchPlayer(name))
 
-internal fun CommandContext<*>.knownTarget(name: String): OfflinePlayer {
-    @Suppress("DEPRECATION")
-    val target = Bukkit.getOfflinePlayer(name)
-
-    if (!target.hasPlayedBefore() && !target.isOnline) {
-        reject(noSuchPlayer(name))
-    }
-
-    return target
-}
+internal fun CommandContext<*>.knownTarget(name: String): OfflinePlayer =
+    findKnownPlayer(name) ?: reject(noSuchPlayer(name))
 
 internal fun CommandContext<*>.collection(id: String): Collection =
     Collections.getByID(id)
