@@ -1,22 +1,31 @@
 package com.exanthiax.ecocollections.collections.service.progress
 
+import com.exanthiax.ecocollections.api.event.CollectionCountSetEvent
+import com.exanthiax.ecocollections.api.event.CollectionResetEvent
 import com.exanthiax.ecocollections.collections.service.Collection
 import com.exanthiax.ecocollections.collections.service.leaderboard.LeaderboardService
+import com.exanthiax.ecocollections.core.event.EventDispatcher
 import org.bukkit.OfflinePlayer
 
-/** Admin changes to a player's progress. They fire no events and give no rewards. */
+/**
+ * Direct changes to a player's progress, from commands and the API. They give no rewards and fire
+ * only [CollectionCountSetEvent] and [CollectionResetEvent], after the change.
+ */
 class ProgressAdminService(
     private val store: ProgressStore,
-    private val leaderboards: LeaderboardService
+    private val leaderboards: LeaderboardService,
+    private val events: EventDispatcher
 ) {
     /** Sets the count, and the tier and completion it reaches. */
     fun setCount(player: OfflinePlayer, collection: Collection, count: Double) {
         val tier = collection.rules.requirements.tierFor(count)
+        val previousCount = store.count(player, collection)
 
         store.setCount(player, collection, count)
         store.setTier(player, collection, tier)
         store.setCompleted(player, collection, tier == collection.maxTier)
         leaderboards.refresh(collection)
+        events.dispatch(CollectionCountSetEvent(player, collection, previousCount, count, tier))
     }
 
     /** Sets the count to what reaches [tier], clamped between 0 and the max tier. */
@@ -30,5 +39,6 @@ class ProgressAdminService(
     fun reset(player: OfflinePlayer, collection: Collection) {
         store.reset(player, collection)
         leaderboards.refresh(collection)
+        events.dispatch(CollectionResetEvent(player, collection))
     }
 }

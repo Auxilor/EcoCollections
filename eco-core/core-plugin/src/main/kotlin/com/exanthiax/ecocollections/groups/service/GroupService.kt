@@ -1,5 +1,8 @@
 package com.exanthiax.ecocollections.groups.service
 
+import com.exanthiax.ecocollections.api.collection.Collection as CollectionApi
+import com.exanthiax.ecocollections.api.group.CollectionGroup as CollectionGroupApi
+import com.exanthiax.ecocollections.api.group.GroupsManager
 import com.exanthiax.ecocollections.collections.service.Collection
 import com.exanthiax.ecocollections.collections.service.CollectionService
 import com.exanthiax.ecocollections.core.registry.ConfigDrivenRegistry
@@ -12,23 +15,22 @@ class GroupService(
     private val registry: ConfigDrivenRegistry<CollectionGroup>,
     private val collections: CollectionService,
     private val defaultName: () -> String
-) {
-    fun getGroups(): List<CollectionGroup> = registry.all().toList()
+) : GroupsManager {
+    override fun getGroups(): List<CollectionGroup> = registry.all().toList()
 
-    fun getGroup(id: String): CollectionGroup? = registry.find(id)
+    override fun getGroup(id: String): CollectionGroup? = registry.find(id)
 
     /** The groups the collections menu lists for [player]: not hidden, and with their permission. */
     fun listedFor(player: Player): List<CollectionGroup> = getGroups().filter { !it.isHidden && it.canAccess(player) }
 
-    /** The group [collection] is in, or null when its group does not exist. */
-    fun groupOf(collection: Collection): CollectionGroup? = getGroup(collection.display.groupId)
+    override fun getGroupOf(collection: CollectionApi): CollectionGroup? = getGroup(collection.groupId)
 
-    /** [group]'s collections; the [default group][defaultGroup] holds every collection. */
-    fun collectionsIn(group: CollectionGroup): List<Collection> =
+    /** The [default group][defaultGroup] holds every collection. */
+    override fun getCollectionsIn(group: CollectionGroupApi): List<Collection> =
         if (group.id == DEFAULT_ID && getGroups().isEmpty()) {
             collections.getCollections()
         } else {
-            collections.getCollections().filter { groupOf(it)?.id == group.id }
+            collections.getCollections().filter { getGroupOf(it)?.id == group.id }
         }
 
     /** The group shown in place of the collections menu when no group is configured. */

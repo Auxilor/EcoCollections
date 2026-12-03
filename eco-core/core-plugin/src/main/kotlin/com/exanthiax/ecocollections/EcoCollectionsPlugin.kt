@@ -1,6 +1,8 @@
 package com.exanthiax.ecocollections
 
 import com.exanthiax.ecocollections.api.EcoCollectionsApi
+import com.exanthiax.ecocollections.api.collection.Collection as CollectionApi
+import com.exanthiax.ecocollections.api.group.CollectionGroup as CollectionGroupApi
 import com.exanthiax.ecocollections.collections.integration.CollectionLevelling
 import com.exanthiax.ecocollections.collections.integration.CollectionLoader
 import com.exanthiax.ecocollections.collections.integration.CollectionPlaceholders
@@ -11,6 +13,7 @@ import com.exanthiax.ecocollections.collections.service.CollectionService
 import com.exanthiax.ecocollections.collections.service.counting.CountBindingService
 import com.exanthiax.ecocollections.collections.service.counting.ManualCollectService
 import com.exanthiax.ecocollections.collections.service.leaderboard.LeaderboardService
+import com.exanthiax.ecocollections.collections.service.progress.CollectionProgressService
 import com.exanthiax.ecocollections.collections.service.progress.ProgressAdminService
 import com.exanthiax.ecocollections.collections.service.progress.ProgressService
 import com.exanthiax.ecocollections.collections.service.progress.ProgressStore
@@ -79,12 +82,12 @@ class EcoCollectionsPlugin : EcoPlugin() {
     private val groups = GroupService(groupRegistry, collections) {
         StringUtils.format(langYml.getString("groups.default-group-name"))
     }
-    private val leaderboards = LeaderboardService(logger)
+    private val leaderboards = LeaderboardService(logger) { configYml.getBool("leaderboards.enabled") }
     private val messages = CollectionMessages(this)
     private val unlocks = UnlockService(store, BukkitEventDispatcher, messages)
     private val rewards = RewardService(::levelUpTrigger, TriggerCollectionComplete)
     private val progress = ProgressService(store, unlocks, BukkitEventDispatcher, rewards, messages)
-    private val admin = ProgressAdminService(store, leaderboards)
+    private val admin = ProgressAdminService(store, leaderboards, BukkitEventDispatcher)
     private val totals = TotalsService(collections, store, unlocks)
     private val levelling: CollectionLevelling = CollectionLevelling(collections, store, progress)
     private val counts = CountBindingService { levelling.countAccumulator(this, it, settings::canGain) }
@@ -97,7 +100,7 @@ class EcoCollectionsPlugin : EcoPlugin() {
     )
 
     private val text = CollectionText(this, leaderboards)
-    private val navigation: MenuNavigation = Navigation()
+    private val navigation = Navigation()
     private val collectionMenu = CollectionMenu(this, store, text, navigation)
     private val groupMenuContext = GroupMenuContext(this, store, unlocks, manualCollect, messages, text)
     private val collectionIcons = CollectionIcons(groupMenuContext, navigation)
@@ -120,7 +123,13 @@ class EcoCollectionsPlugin : EcoPlugin() {
 
         server.servicesManager.register(
             EcoCollectionsApi::class.java,
-            EcoCollectionsServices(collections),
+            EcoCollectionsServices(
+                collections = collections,
+                groups = groups,
+                progress = CollectionProgressService(collections, store, progress, unlocks, admin, totals),
+                leaderboards = leaderboards,
+                menus = navigation
+            ),
             this,
             ServicePriority.Normal
         )
@@ -178,20 +187,24 @@ class EcoCollectionsPlugin : EcoPlugin() {
     }
 
     private inner class Navigation : MenuNavigation {
-        override fun openCollections(player: Player) {
+        override fun openCollectionsMenu(player: Player) {
             collectionsMenu.open(player)
+        }
+
+        override fun openGroupMenu(player: Player, group: CollectionGroupApi) {
+            openGroup(player, groups.getGroup(group.id) ?: groups.defaultGroup())
+        }
+
+        override fun openCollectionMenu(player: Player, collection: CollectionApi) {
+            collectionMenu.open(player, collections.loaded(collection))
         }
 
         override fun openGroup(player: Player, group: CollectionGroup, bypassMode: Boolean, page: Int) {
             groupMenu.open(player, group, bypassMode, page)
         }
 
-        override fun openCollection(player: Player, collection: Collection) {
-            collectionMenu.open(player, collection)
-        }
-
         override fun openParent(player: Player, collection: Collection) {
-            groups.groupOf(collection)?.let { openGroup(player, it, false, 1) } ?: openCollections(player)
+            groups.getGroupOf(collection)?.let { openGroup(player, it) } ?: openCollectionsMenu(player)
         }
     }
 }

@@ -28,7 +28,7 @@ internal fun CommandBuilder<CommandSender>.openCommand(
             reject(message("commands.group-no-permission", "player" to target.name, "group" to group.name))
         }
 
-        target.runOwned(plugin) { navigation.openGroup(target, group) }
+        target.runOwned(plugin) { navigation.openGroupMenu(target, group) }
     }
 
     completes {

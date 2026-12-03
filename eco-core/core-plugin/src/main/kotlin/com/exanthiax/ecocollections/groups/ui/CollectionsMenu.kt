@@ -83,7 +83,7 @@ class CollectionsMenu(
         val meta = item.itemMeta
 
         if (meta != null) {
-            val collections = groups.collectionsIn(group)
+            val collections = groups.getCollectionsIn(group)
             val progress = plugin.langYml.getString("groups.progress").replaceEach(
                 "%maxed%" to collections.count { store.isCompleted(player, it) }.toString(),
                 "%total%" to collections.size.toString()

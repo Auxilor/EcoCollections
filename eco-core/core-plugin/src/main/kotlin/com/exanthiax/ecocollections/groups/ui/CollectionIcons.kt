@@ -70,7 +70,7 @@ class CollectionIcons(
 
         return slot(item) {
             onLeftClick { _, _, _, _ ->
-                navigation.openCollection(player, collection)
+                navigation.openCollectionMenu(player, collection)
             }
 
             if (manualCollect) {

@@ -31,7 +31,7 @@ class GroupMenu(
 ) {
     fun open(player: Player, group: CollectionGroup, bypassMode: Boolean = false, page: Int = 1) {
         val config = context.plugin.configYml
-        val collections = groups.collectionsIn(group)
+        val collections = groups.getCollectionsIn(group)
         val maxPage = collections.maxOfOrNull { it.display.position.page }?.coerceAtLeast(1) ?: 1
         val pageChangeSound = PlayableSound.create(config.getSubsection("gui.group.page-change-sound"))
         val view = GroupView(player, collections) { reopenPage -> open(player, group, bypassMode, reopenPage) }
@@ -73,7 +73,7 @@ class GroupMenu(
 
         addComponent(
             ConfigButton(config, invalidItem = "arrow") { _, _, _, _ ->
-                navigation.openCollections(player)
+                navigation.openCollectionsMenu(player)
             }
         )
     }

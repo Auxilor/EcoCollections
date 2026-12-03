@@ -13,6 +13,15 @@ class Collection(
     val rewards: CollectionRewards,
     val keys: CollectionKeys
 ) : CollectionApi, KRegistrable {
-    val maxTier: Int
+    override val groupId: String
+        get() = display.groupId
+
+    override val requirements: List<Double>
+        get() = rules.requirements.values
+
+    override val maxTier: Int
         get() = rules.requirements.maxTier
+
+    override val hasUnlockConditions: Boolean
+        get() = rules.unlock.isConfigured
 }

@@ -16,7 +16,7 @@ internal fun EcoPlugin.collectionsCommand(services: CommandServices, navigation:
         val groupId = args.firstOrNull()
 
         if (groupId == null) {
-            navigation.openCollections(player)
+            navigation.openCollectionsMenu(player)
         } else {
             val group = group(services, groupId.lowercase())
 
@@ -24,7 +24,7 @@ internal fun EcoPlugin.collectionsCommand(services: CommandServices, navigation:
                 fail("no-permission")
             }
 
-            navigation.openGroup(player, group)
+            navigation.openGroupMenu(player, group)
         }
     }
 

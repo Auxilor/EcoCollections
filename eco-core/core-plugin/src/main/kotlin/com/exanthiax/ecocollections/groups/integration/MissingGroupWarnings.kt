@@ -15,7 +15,7 @@ class MissingGroupWarnings(
             return
         }
 
-        for (collection in collections.getCollections().filter { groups.groupOf(it) == null }) {
+        for (collection in collections.getCollections().filter { groups.getGroupOf(it) == null }) {
             logger.warning(
                 "Collection ${collection.id} is in group '${collection.display.groupId}', which does not " +
                     "exist - it will not appear in any GUI"

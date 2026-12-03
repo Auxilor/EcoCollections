@@ -2,20 +2,42 @@ package com.exanthiax.ecocollections
 
 import com.exanthiax.ecocollections.collections.service.leaderboard.LeaderboardService
 import com.exanthiax.ecocollections.collections.service.progress.ProgressAdminService
+import com.exanthiax.ecocollections.api.event.CollectionCountSetEvent
+import com.exanthiax.ecocollections.api.event.CollectionResetEvent
+import io.mockk.every
 import io.mockk.mockk
+import io.mockk.mockkStatic
+import io.mockk.unmockkStatic
 import io.mockk.verify
+import org.bukkit.Bukkit
 import org.bukkit.entity.Player
+import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
+import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.Assertions.assertTrue
+import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 
+@Suppress("F010")
 class ProgressAdminServiceTest {
     private val player = mockk<Player>()
     private val leaderboards = mockk<LeaderboardService>(relaxed = true)
     private val collection = collection()
     private val fake = FakeStore(collection)
-    private val admin = ProgressAdminService(fake.store, leaderboards)
+    private val events = RecordingEvents()
+    private val admin = ProgressAdminService(fake.store, leaderboards, events)
+
+    @BeforeEach
+    fun mainThread() {
+        mockkStatic(Bukkit::class)
+        every { Bukkit.isPrimaryThread() } returns true
+    }
+
+    @AfterEach
+    fun release() {
+        unmockkStatic(Bukkit::class)
+    }
 
     @Test
     fun `set count sets tier`() {
@@ -25,6 +47,12 @@ class ProgressAdminServiceTest {
         assertEquals(2, fake.tier)
         assertFalse(fake.completed)
         verify { leaderboards.refresh(collection) }
+
+        val event = events.fired.single() as CollectionCountSetEvent
+
+        assertEquals(0.0, event.previousCount)
+        assertEquals(25.0, event.count)
+        assertEquals(2, event.tier)
     }
 
     @Test
@@ -57,5 +85,6 @@ class ProgressAdminServiceTest {
         assertEquals(0.0, fake.count)
         assertFalse(fake.unlocked)
         verify { leaderboards.refresh(collection) }
+        assertSame(collection, (events.fired.single() as CollectionResetEvent).collection)
     }
 }
