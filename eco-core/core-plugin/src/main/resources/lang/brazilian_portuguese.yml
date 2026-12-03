@@ -93,20 +93,24 @@ configs:
         close:
           name: "&cFechar"
         prev-page:
-          name: "&fPágina anterior"
-          item-inactive: "gray_stained_glass_pane name:\"&7Página anterior\""
+          name:
+            active: "&fPágina anterior"
+            inactive: "&7Página anterior"
         next-page:
-          name: "&fPróxima página"
-          item-inactive: "gray_stained_glass_pane name:\"&7Próxima página\""
+          name:
+            active: "&fPróxima página"
+            inactive: "&7Próxima página"
       group:
         back:
           name: "&fVoltar"
         prev-page:
-          name: "&fPágina anterior"
-          item-inactive: "gray_stained_glass_pane name:\"&7Página anterior\""
+          name:
+            active: "&fPágina anterior"
+            inactive: "&7Página anterior"
         next-page:
-          name: "&fPróxima página"
-          item-inactive: "gray_stained_glass_pane name:\"&7Próxima página\""
+          name:
+            active: "&fPróxima página"
+            inactive: "&7Próxima página"
         collect-all:
           name: "&aColetar tudo"
       detail:
@@ -145,11 +149,13 @@ configs:
               - "%rewards%"
         buttons:
           prev-page:
-            name: "&fPágina anterior"
-            item-inactive: "gray_stained_glass_pane name:\"&7Página anterior\""
+            name:
+              active: "&fPágina anterior"
+              inactive: "&7Página anterior"
           next-page:
-            name: "&fPróxima página"
-            item-inactive: "gray_stained_glass_pane name:\"&7Próxima página\""
+            name:
+              active: "&fPróxima página"
+              inactive: "&7Próxima página"
           back:
             name: "&fColeções"
           rank:

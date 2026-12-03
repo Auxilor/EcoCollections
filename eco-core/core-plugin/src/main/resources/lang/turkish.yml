@@ -93,20 +93,24 @@ configs:
         close:
           name: "&cKapat"
         prev-page:
-          name: "&fÖnceki Sayfa"
-          item-inactive: "gray_stained_glass_pane name:\"&7Önceki Sayfa\""
+          name:
+            active: "&fÖnceki Sayfa"
+            inactive: "&7Önceki Sayfa"
         next-page:
-          name: "&fSonraki Sayfa"
-          item-inactive: "gray_stained_glass_pane name:\"&7Sonraki Sayfa\""
+          name:
+            active: "&fSonraki Sayfa"
+            inactive: "&7Sonraki Sayfa"
       group:
         back:
           name: "&fGeri"
         prev-page:
-          name: "&fÖnceki Sayfa"
-          item-inactive: "gray_stained_glass_pane name:\"&7Önceki Sayfa\""
+          name:
+            active: "&fÖnceki Sayfa"
+            inactive: "&7Önceki Sayfa"
         next-page:
-          name: "&fSonraki Sayfa"
-          item-inactive: "gray_stained_glass_pane name:\"&7Sonraki Sayfa\""
+          name:
+            active: "&fSonraki Sayfa"
+            inactive: "&7Sonraki Sayfa"
         collect-all:
           name: "&aHepsini Topla"
       detail:
@@ -145,11 +149,13 @@ configs:
               - "%rewards%"
         buttons:
           prev-page:
-            name: "&fÖnceki Sayfa"
-            item-inactive: "gray_stained_glass_pane name:\"&7Önceki Sayfa\""
+            name:
+              active: "&fÖnceki Sayfa"
+              inactive: "&7Önceki Sayfa"
           next-page:
-            name: "&fSonraki Sayfa"
-            item-inactive: "gray_stained_glass_pane name:\"&7Sonraki Sayfa\""
+            name:
+              active: "&fSonraki Sayfa"
+              inactive: "&7Sonraki Sayfa"
           back:
             name: "&fKoleksiyonlar"
           rank:

@@ -93,20 +93,24 @@ configs:
         close:
           name: "&c关闭"
         prev-page:
-          name: "&f上一页"
-          item-inactive: "gray_stained_glass_pane name:\"&7上一页\""
+          name:
+            active: "&f上一页"
+            inactive: "&7上一页"
         next-page:
-          name: "&f下一页"
-          item-inactive: "gray_stained_glass_pane name:\"&7下一页\""
+          name:
+            active: "&f下一页"
+            inactive: "&7下一页"
       group:
         back:
           name: "&f返回"
         prev-page:
-          name: "&f上一页"
-          item-inactive: "gray_stained_glass_pane name:\"&7上一页\""
+          name:
+            active: "&f上一页"
+            inactive: "&7上一页"
         next-page:
-          name: "&f下一页"
-          item-inactive: "gray_stained_glass_pane name:\"&7下一页\""
+          name:
+            active: "&f下一页"
+            inactive: "&7下一页"
         collect-all:
           name: "&a全部收集"
       detail:
@@ -145,11 +149,13 @@ configs:
               - "%rewards%"
         buttons:
           prev-page:
-            name: "&f上一页"
-            item-inactive: "gray_stained_glass_pane name:\"&7上一页\""
+            name:
+              active: "&f上一页"
+              inactive: "&7上一页"
           next-page:
-            name: "&f下一页"
-            item-inactive: "gray_stained_glass_pane name:\"&7下一页\""
+            name:
+              active: "&f下一页"
+              inactive: "&7下一页"
           back:
             name: "&f收藏"
           rank:
