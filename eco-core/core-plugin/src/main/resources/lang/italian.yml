@@ -1,0 +1,165 @@
+# Italian text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  prefix: "&f[&6EcoCollections&f] "
+  no-permission: "&cNon hai il permesso di farlo!"
+  not-player: "&cQuesto comando può essere eseguito solo da un giocatore!"
+  tier-up:
+    chat: "&6&lLIVELLO COLLEZIONE AUMENTATO! &r&f%collection_name% &7→ &e%tier_numeral%"
+    title: "&6&l%collection_name%"
+    subtitle: "&fLivello &e%previous_tier_numeral% &7➜ &e%tier_numeral%"
+  complete:
+    chat: "&6&lCOLLEZIONE AL MASSIMO! &r&f%collection_name%"
+    title: "&6&lAL MASSIMO!"
+    subtitle: "&f%collection_name%"
+    broadcast: "&6%player% &fha portato al massimo la collezione %collection_name%&f!"
+  unlock:
+    chat: "&a&lSBLOCCATA! &r&fOra puoi avanzare in &e%collection_name%&f."
+    title: "&a&lSbloccata"
+    subtitle: "&f%collection_name%"
+  count-up:
+    chat: "&aAggiunti &e%amount% &aa &e%collection_name%&a."
+    title: "&e%collection_name%"
+    subtitle: "&a+%amount%"
+  manual-collect-denied:
+    chat: "&cNon puoi raccogliere oggetti in questo momento."
+    title: "&cRaccolta negata"
+    subtitle: "&7Condizioni non soddisfatte"
+
+placeholders:
+  completed-true: "&aSì"
+  completed-false: "&cNo"
+  unlocked-true: "&aSì"
+  unlocked-false: "&cNo"
+  max-tier: "&6MAX"
+  locked-name: "&7&l? ? ?"
+  unlock-requirement-line: "&8» &7%requirement%"
+
+top-line-format: "&7%rank%. &f%player% &7- &e%value%"
+
+top:
+  empty-position: "&7—"
+  totals-name: "&eLivelli totali"
+  format:
+    - "&8▬▬▬▬ &6Classifica %collection% &8▬▬▬▬"
+    - "%lines%"
+
+commands:
+  reloaded: "Ricaricato in %time%ms! Caricate %count% collezioni."
+  give-success: "&aAggiunti &e%amount% &aalla collezione &e%collection% &adi &e%player%&a."
+  set-success: "&aQuantità di &e%collection% &adi &e%player%&a impostata a &e%amount%&a."
+  settier-success: "&aLivello di &e%collection% &adi &e%player%&a impostato a &e%tier%&a."
+  reset-success: "&aCollezione &e%collection% &adi &e%player%&a reimpostata."
+  unlock-success: "&aSbloccata &e%collection% &aper &e%player%&a."
+  unlock-cancelled: "&cLo sblocco di &e%collection% &cper &e%player% &cè stato annullato da un altro plugin."
+  already-unlocked: "&e%collection% &cdi &e%player%&c è già sbloccata."
+  no-such-collection: "&cNessuna collezione con ID &e%id%&c."
+  no-such-player: "&cNessun giocatore di nome &e%name%&c."
+  no-such-group: "&cNessun gruppo con ID &e%id%&c."
+  group-no-permission: "&e%player% &cnon ha il permesso di aprire &e%group%&c."
+
+groups:
+  uncategorized-name: "&7Senza categoria"
+  default-group-name: "&7Collezioni"
+  progress: "&7Progresso: &e%maxed%&7/&e%total% &7al massimo"
+
+leaderboard-rank-exact: "&7La tua posizione: &e#%rank%"
+leaderboard-rank-percent: "&7La tua posizione: &eTop %percent%%"
+leaderboard-rank-unranked: "&7La tua posizione: &8Non classificato"
+
+lore:
+  manual-collect-one:
+    - "&7Clic destro: raccogli uno"
+  manual-collect-all:
+    - "&7Shift + clic destro: raccogli tutto"
+
+configs:
+  config:
+    gui:
+      collections:
+        title: "&8Collezioni (%page%/%max_page%)"
+        close:
+          name: "&cChiudi"
+        prev-page:
+          item: "arrow name:\"&fPagina precedente\""
+          item-inactive: "gray_stained_glass_pane name:\"&7Pagina precedente\""
+        next-page:
+          item: "arrow name:\"&fPagina successiva\""
+          item-inactive: "gray_stained_glass_pane name:\"&7Pagina successiva\""
+      group:
+        back:
+          name: "&fIndietro"
+        prev-page:
+          item: "arrow name:\"&fPagina precedente\""
+          item-inactive: "gray_stained_glass_pane name:\"&7Pagina precedente\""
+        next-page:
+          item: "arrow name:\"&fPagina successiva\""
+          item-inactive: "gray_stained_glass_pane name:\"&7Pagina successiva\""
+        collect-all:
+          name: "&aRaccogli tutto"
+      detail:
+        title: "&8Collezione %collection_name% (%page%/%max_page%)"
+        progression-slots:
+          completed:
+            name: "&6Livello %tier_numeral% &8- &6&lMASSIMO"
+            lore:
+              - "&7Richiede: &e%required% &7oggetti"
+              - "&6&lCollezione completata!"
+              - ""
+              - "&7Ricompense:"
+              - "%rewards%"
+          reached:
+            name: "&aLivello %tier_numeral%"
+            lore:
+              - "&7Richiede: &e%required% &7oggetti"
+              - "&a&lCompletato"
+              - ""
+              - "&7Ricompense:"
+              - "%rewards%"
+          in-progress:
+            name: "&eLivello %tier_numeral%"
+            lore:
+              - "&7Richiede: &e%required% &7oggetti"
+              - "&7Progresso: &e%count%&7/&e%required% &8(&e%percent%%&8)"
+              - ""
+              - "&7Ricompense:"
+              - "%rewards%"
+          locked:
+            name: "&7Livello %tier_numeral%"
+            lore:
+              - "&7Richiede: &e%required% &7oggetti"
+              - ""
+              - "&7Ricompense:"
+              - "%rewards%"
+        buttons:
+          prev-page:
+            item: "arrow name:\"&fPagina precedente\""
+            item-inactive: "gray_stained_glass_pane name:\"&7Pagina precedente\""
+          next-page:
+            item: "arrow name:\"&fPagina successiva\""
+            item-inactive: "gray_stained_glass_pane name:\"&7Pagina successiva\""
+          back:
+            name: "&fCollezioni"
+          rank:
+            name: "&7La tua posizione"
+      locked:
+        icon:
+          lore:
+            - "&8Bloccata"
+            - ""
+            - "&7Requisiti di sblocco:"
+            - "%unlock_requirements%"
+            - ""
+            - "&cNon hai ancora sbloccato questa collezione."
