@@ -295,7 +295,7 @@ messages:
       pitch: 1.0
       volume: 1.0
   # Sent every time a player gains count, including outside manual collect mode.
-  # Supports %amount% in lang.yml.
+  # Supports %amount% in the language file.
   count-up:
     enabled: false
     chat: true
@@ -347,9 +347,9 @@ Items are taken from the main inventory only, and the GUI reopens on the same pa
 A player gains nothing if they are in a `disabled-world`, in creative or spectator, AFK (with `prevent-while-afk`), or fail the collection's `conditions`. Enable `messages.manual-collect-denied` so they get told why instead of seeing a click do nothing.
 :::
 
-### Related lang.yml keys
+### Related language file keys
 
-Manual collect mode adds these to `lang.yml`:
+Manual collect mode adds these to the language file (`lang/<language>.yml`, `lang/english.yml` by default):
 
 ```yaml
 messages:
