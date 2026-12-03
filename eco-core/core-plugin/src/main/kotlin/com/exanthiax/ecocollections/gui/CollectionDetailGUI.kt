@@ -110,7 +110,7 @@ object CollectionDetailGUI {
     }
 
     private fun buildRankSlot(player: Player, collection: Collection): Slot {
-        val rankItem = Items.lookup(plugin.configYml.getString("gui.detail.buttons.rank.material")).getItem().clone()
+        val rankItem = Items.lookup(plugin.configYml.getString("gui.detail.buttons.rank.item")).getItem().clone()
         val meta = rankItem.itemMeta
 
         if (meta != null) {

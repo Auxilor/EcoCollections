@@ -39,7 +39,7 @@ gui:
         - "111111111"
         - "111111111"
     close:
-      material: "barrier"
+      item: barrier
       name: "&cClose"
       location:
         row: 6
@@ -88,7 +88,7 @@ gui:
         - "111111111"
         - "111111111"
     back:
-      material: "arrow"
+      item: arrow
       name: "&fBack"
       location:
         row: 6
@@ -117,7 +117,7 @@ gui:
         column: 6
       locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
     collect-all:
-      material: "chest"
+      item: chest
       name: "&aCollect All"
       location:
         row: 6
@@ -221,7 +221,7 @@ gui:
           column: 6
         locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
       back:
-        material: "barrier"
+        item: barrier
         name: "&fCollections"
         location:
           row: 6
@@ -229,7 +229,7 @@ gui:
         locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
       rank:
         enabled: true
-        material: "player_head"
+        item: player_head
         name: "&7Your Ranking"
         location:
           row: 6
@@ -250,7 +250,7 @@ gui:
     show-locked-collections: true
     # The icon used in place of the collection's normal icon when locked.
     icon:
-      material: "iron_bars"   # any item id eco's parser accepts
+      item: iron_bars   # any item id eco's parser accepts
       name: "&7&l? ? ?"
       lore:
         - "&8Locked"

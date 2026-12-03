@@ -118,7 +118,7 @@ object GroupGUI {
         bypassMode: Boolean,
         collectionsInGroup: List<Collection>
     ): Slot {
-        val collectAllMaterial = plugin.configYml.getString("gui.group.collect-all.material")
+        val collectAllMaterial = plugin.configYml.getString("gui.group.collect-all.item")
         val collectAllName = plugin.configYml.getString("gui.group.collect-all.name")
 
         val collectAllButtonItem = Items.lookup(collectAllMaterial).getItem().clone()
@@ -358,7 +358,7 @@ object GroupGUI {
         bypassMode: Boolean,
         collection: Collection
     ): Slot {
-        val lockedMaterial = plugin.configYml.getString("gui.locked.icon.material")
+        val lockedMaterial = plugin.configYml.getString("gui.locked.icon.item")
         val lockedName = plugin.configYml.getString("gui.locked.icon.name")
         val lockedLoreConfig = plugin.configYml.getStrings("gui.locked.icon.lore")
         val clickSound = PlayableSound.create(plugin.configYml.getSubsection("gui.locked.click-sound"))
