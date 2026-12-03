@@ -3,12 +3,13 @@
 package com.exanthiax.ecocollections.api
 
 import com.exanthiax.ecocollections.api.event.PlayerCollectionCompleteEvent
+import com.exanthiax.ecocollections.api.event.PlayerCollectionCountGainEvent
 import com.exanthiax.ecocollections.api.event.PlayerCollectionTierUpEvent
 import com.exanthiax.ecocollections.api.event.PlayerCollectionUnlockEvent
 import com.exanthiax.ecocollections.collections.Collection
+import com.exanthiax.ecocollections.collections.CollectionLevelling
 import com.exanthiax.ecocollections.collections.Collections
 import com.exanthiax.ecocollections.libreforge.trigger.TriggerCollectionComplete
-import com.exanthiax.ecocollections.libreforge.trigger.TriggerCollectionTierUp
 import com.exanthiax.ecocollections.plugin
 import org.bukkit.Bukkit
 import org.bukkit.OfflinePlayer
@@ -33,18 +34,17 @@ import wiki.ecohub.ui.text.formatEco
  * `type = "tier"` is the whole reason the shared dispatcher takes a type. Everything a server
  * owner writes here - the config keys, the events, the docs - is phrased in tiers, so the
  * placeholders are `%tier%`, `%tier_2%` and so on rather than `%level%`.
+ *
+ * The trigger value is the tier reached, as the event-driven dispatch of `tier_up_collection`
+ * sets it, so an effect reading it sees the same tier whichever path fired.
  */
 private fun triggerTierUp(player: Player, collection: Collection, tier: Int) {
     for (chain in listOf(collection.allTierRewards, collection.tierRewards[tier])) {
         LevelUpDispatcher.dispatch(
             player.toDispatcher(),
-            TriggerCollectionTierUp,
+            CollectionLevelling.levelUpTrigger,
             chain ?: continue,
             tier,
-            // value is the tier reached. TriggerCollectionTierUp declares
-            // TriggerParameter.VALUE and its own event-driven dispatch sets it, but these
-            // manual dispatches did not - so an effect reading the trigger's value got 0.0
-            // here and the real tier there, depending only on which path fired it.
             TriggerData(player = player, location = player.location, value = tier.toDouble()),
             type = "tier"
         )
@@ -127,6 +127,17 @@ fun Player.giveCollectionCount(collection: Collection, amount: Double) {
         return
     }
 
+    val gainEvent = PlayerCollectionCountGainEvent(this, collection, amount)
+    Bukkit.getPluginManager().callEvent(gainEvent)
+
+    if (gainEvent.isCancelled || gainEvent.amount <= 0) {
+        return
+    }
+
+    giveGainedCount(collection, gainEvent.amount)
+}
+
+private fun Player.giveGainedCount(collection: Collection, amount: Double) {
     val previousCount = this.profile.read(collection.countKey)
     val newCount = previousCount + amount
 

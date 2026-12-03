@@ -1,16 +1,14 @@
 package com.exanthiax.ecocollections
 
+import com.exanthiax.ecocollections.collections.CollectionLevelling
 import com.exanthiax.ecocollections.collections.Collections
 import com.exanthiax.ecocollections.commands.collectionsCommand
 import com.exanthiax.ecocollections.commands.ecoCollectionsCommand
 import com.exanthiax.ecocollections.groups.CollectionGroups
 import com.exanthiax.ecocollections.libreforge.condition.ConditionCollectionComplete
-import com.exanthiax.ecocollections.libreforge.condition.ConditionCollectionTierAtLeast
 import com.exanthiax.ecocollections.libreforge.condition.ConditionCollectionUnlocked
-import com.exanthiax.ecocollections.libreforge.effect.EffectGiveCollectionCount
 import com.exanthiax.ecocollections.libreforge.effect.EffectUnlockCollection
 import com.exanthiax.ecocollections.libreforge.trigger.TriggerCollectionComplete
-import com.exanthiax.ecocollections.libreforge.trigger.TriggerCollectionTierUp
 import com.exanthiax.ecocollections.libreforge.trigger.TriggerCollectionUnlock
 import org.bukkit.event.Listener
 import wiki.ecohub.config.category.NativeConfigCategory
@@ -51,13 +49,11 @@ class EcoCollectionsPlugin : EcoPlugin() {
     )
 
     override fun handleEnable() {
-        Triggers.register(TriggerCollectionTierUp)
+        CollectionLevelling.register(this)
         Triggers.register(TriggerCollectionComplete)
         Triggers.register(TriggerCollectionUnlock)
-        Conditions.register(ConditionCollectionTierAtLeast)
         Conditions.register(ConditionCollectionComplete)
         Conditions.register(ConditionCollectionUnlocked)
-        Effects.register(EffectGiveCollectionCount)
         Effects.register(EffectUnlockCollection)
     }
 
@@ -124,7 +120,6 @@ class EcoCollectionsPlugin : EcoPlugin() {
     )
 
     override fun loadListeners(): List<Listener> = listOf(
-        TriggerCollectionTierUp,
         TriggerCollectionComplete,
         TriggerCollectionUnlock
     )

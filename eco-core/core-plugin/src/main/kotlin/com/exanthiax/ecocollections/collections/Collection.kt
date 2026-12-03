@@ -3,6 +3,7 @@ package com.exanthiax.ecocollections.collections
 import com.exanthiax.ecocollections.api.completedCollectionCount
 import com.exanthiax.ecocollections.api.getCollectionCount
 import com.exanthiax.ecocollections.api.getCollectionTier
+import com.exanthiax.ecocollections.api.giveCollectionCount
 import com.exanthiax.ecocollections.api.isCollectionComplete
 import com.exanthiax.ecocollections.api.isCollectionUnlocked
 import com.exanthiax.ecocollections.api.totalCollectionTiers
@@ -11,19 +12,19 @@ import com.exanthiax.ecocollections.groups.CollectionGroup
 import com.exanthiax.ecocollections.groups.CollectionGroups
 import com.exanthiax.ecocollections.plugin
 import com.exanthiax.ecocollections.util.InvalidConfigurationException
-import com.exanthiax.ecocollections.util.TierInjectable
 import wiki.ecohub.config.Config
 import wiki.ecohub.config.ViolationContext
 import wiki.ecohub.core.registry.KRegistrable
 import wiki.ecohub.data.PersistentDataKey
 import wiki.ecohub.data.PersistentDataKeyType
-import wiki.ecohub.modules.leaderboards.Leaderboard
-import wiki.ecohub.modules.leaderboards.Leaderboards
-import wiki.ecohub.modules.leaderboards.registerStandardPlaceholders
 import wiki.ecohub.game.item.Items
 import wiki.ecohub.game.item.lookup.TestableItem
 import wiki.ecohub.math.evaluateExpression
 import wiki.ecohub.math.toNumeral
+import wiki.ecohub.modules.leaderboards.Leaderboard
+import wiki.ecohub.modules.leaderboards.Leaderboards
+import wiki.ecohub.modules.leaderboards.registerStandardPlaceholders
+import wiki.ecohub.modules.progression.LevelInjectable
 import wiki.ecohub.modules.progression.LevelProgression
 import wiki.ecohub.rules.chain.Chain
 import wiki.ecohub.rules.chain.NormalExecutorFactory
@@ -63,7 +64,7 @@ class Collection(
             val max = config.getIntOrNull("max-tier")
                 ?: throw InvalidConfigurationException("Collection $id has tier-formula but no max-tier")
             (1..max).map { tier ->
-                evaluateExpression(formula, placeholderContext(injectable = TierInjectable(tier)))
+                evaluateExpression(formula, placeholderContext(injectable = LevelInjectable(tier, "tier")))
             }
         } else {
             config.getDoubles("tier-requirements")
@@ -209,7 +210,10 @@ class Collection(
     override fun onRegister() {
         if (manualCollectModeEnabled) return
 
-        val accumulator = CollectionCountAccumulator(this)
+        val accumulator = CollectionLevelling.xpAccumulator(
+            plugin,
+            canGain = { player -> player.canGainCollectionProgress() }
+        ) { player, count -> player.giveCollectionCount(this, count) }
         for (counter in countMethods) {
             counter.bind(accumulator)
         }
