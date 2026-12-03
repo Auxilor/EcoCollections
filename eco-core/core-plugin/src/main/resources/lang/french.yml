@@ -93,19 +93,19 @@ configs:
         close:
           name: "&cFermer"
         prev-page:
-          item: "arrow name:\"&fPage précédente\""
+          name: "&fPage précédente"
           item-inactive: "gray_stained_glass_pane name:\"&7Page précédente\""
         next-page:
-          item: "arrow name:\"&fPage suivante\""
+          name: "&fPage suivante"
           item-inactive: "gray_stained_glass_pane name:\"&7Page suivante\""
       group:
         back:
           name: "&fRetour"
         prev-page:
-          item: "arrow name:\"&fPage précédente\""
+          name: "&fPage précédente"
           item-inactive: "gray_stained_glass_pane name:\"&7Page précédente\""
         next-page:
-          item: "arrow name:\"&fPage suivante\""
+          name: "&fPage suivante"
           item-inactive: "gray_stained_glass_pane name:\"&7Page suivante\""
         collect-all:
           name: "&aTout collecter"
@@ -145,10 +145,10 @@ configs:
               - "%rewards%"
         buttons:
           prev-page:
-            item: "arrow name:\"&fPage précédente\""
+            name: "&fPage précédente"
             item-inactive: "gray_stained_glass_pane name:\"&7Page précédente\""
           next-page:
-            item: "arrow name:\"&fPage suivante\""
+            name: "&fPage suivante"
             item-inactive: "gray_stained_glass_pane name:\"&7Page suivante\""
           back:
             name: "&fCollections"

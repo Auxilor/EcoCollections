@@ -93,19 +93,19 @@ configs:
         close:
           name: "&cЗакрыть"
         prev-page:
-          item: "arrow name:\"&fПредыдущая страница\""
+          name: "&fПредыдущая страница"
           item-inactive: "gray_stained_glass_pane name:\"&7Предыдущая страница\""
         next-page:
-          item: "arrow name:\"&fСледующая страница\""
+          name: "&fСледующая страница"
           item-inactive: "gray_stained_glass_pane name:\"&7Следующая страница\""
       group:
         back:
           name: "&fНазад"
         prev-page:
-          item: "arrow name:\"&fПредыдущая страница\""
+          name: "&fПредыдущая страница"
           item-inactive: "gray_stained_glass_pane name:\"&7Предыдущая страница\""
         next-page:
-          item: "arrow name:\"&fСледующая страница\""
+          name: "&fСледующая страница"
           item-inactive: "gray_stained_glass_pane name:\"&7Следующая страница\""
         collect-all:
           name: "&aСобрать всё"
@@ -145,10 +145,10 @@ configs:
               - "%rewards%"
         buttons:
           prev-page:
-            item: "arrow name:\"&fПредыдущая страница\""
+            name: "&fПредыдущая страница"
             item-inactive: "gray_stained_glass_pane name:\"&7Предыдущая страница\""
           next-page:
-            item: "arrow name:\"&fСледующая страница\""
+            name: "&fСледующая страница"
             item-inactive: "gray_stained_glass_pane name:\"&7Следующая страница\""
           back:
             name: "&fКоллекции"

@@ -46,14 +46,16 @@ gui:
         column: 5
       locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
     prev-page:
-      item: arrow name:"&fPrevious Page"
+      item: arrow
+      name: "&fPrevious Page"
       item-inactive: gray_stained_glass_pane name:"&7Previous Page"
       location:
         row: 6
         column: 4
       locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
     next-page:
-      item: arrow name:"&fNext Page"
+      item: arrow
+      name: "&fNext Page"
       item-inactive: gray_stained_glass_pane name:"&7Next Page"
       location:
         row: 6
@@ -87,14 +89,16 @@ gui:
         column: 1
       locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
     prev-page:
-      item: arrow name:"&fPrevious Page"
+      item: arrow
+      name: "&fPrevious Page"
       item-inactive: gray_stained_glass_pane name:"&7Previous Page"
       location:
         row: 6
         column: 4
       locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
     next-page:
-      item: arrow name:"&fNext Page"
+      item: arrow
+      name: "&fNext Page"
       item-inactive: gray_stained_glass_pane name:"&7Next Page"
       location:
         row: 6
@@ -183,14 +187,16 @@ gui:
           - "%rewards%"
     buttons:
       prev-page:
-        item: arrow name:"&fPrevious Page"
+        item: arrow
+        name: "&fPrevious Page"
         item-inactive: gray_stained_glass_pane name:"&7Previous Page"
         location:
           row: 6
           column: 4
         locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
       next-page:
-        item: arrow name:"&fNext Page"
+        item: arrow
+        name: "&fNext Page"
         item-inactive: gray_stained_glass_pane name:"&7Next Page"
         location:
           row: 6
