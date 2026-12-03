@@ -1,14 +1,10 @@
 package com.exanthiax.ecocollections.commands
 
-import com.exanthiax.ecocollections.collections.Collections
 import org.bukkit.command.CommandSender
 import wiki.ecohub.core.command.CommandBuilder
-import wiki.ecohub.modules.leaderboards.Leaderboard
 import wiki.ecohub.ui.text.StringUtils
-import java.util.logging.Level
-import com.exanthiax.ecocollections.plugin as ecoCollections
 
-internal fun CommandBuilder<CommandSender>.leaderboardCommand() = subcommand(
+internal fun CommandBuilder<CommandSender>.leaderboardCommand(services: CommandServices) = subcommand(
     name = "leaderboard",
     permission = "ecocollections.command.leaderboard"
 ) {
@@ -17,10 +13,9 @@ internal fun CommandBuilder<CommandSender>.leaderboardCommand() = subcommand(
             reject("&cUsage: /ecocollections leaderboard refresh [collection]")
         }
 
-        val collection = args.getOrNull(1)?.let { collection(it.lowercase()) }
-        val refreshed = collection?.let { listOf(it) } ?: Collections.values()
+        val collection = args.getOrNull(1)?.let { collection(services, it.lowercase()) }
 
-        (refreshed.map { it.leaderboard } + ecoCollections.totalsLeaderboard).forEach { it?.refreshLogged() }
+        services.leaderboards.refreshAll(collection?.let { listOf(it) } ?: services.collections.getCollections())
 
         val reply = if (collection == null) {
             "&aRefreshed all leaderboards."
@@ -34,15 +29,8 @@ internal fun CommandBuilder<CommandSender>.leaderboardCommand() = subcommand(
     completes {
         when (args.size) {
             1 -> listOf("refresh")
-            2 -> collectionIds()
+            2 -> services.collectionIds()
             else -> emptyList()
         }
-    }
-}
-
-private fun Leaderboard.refreshLogged() {
-    refresh().exceptionally { error ->
-        ecoCollections.logger.log(Level.WARNING, "Failed to refresh a leaderboard", error)
-        null
     }
 }

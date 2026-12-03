@@ -1,8 +1,5 @@
 package com.exanthiax.ecocollections.commands
 
-import com.exanthiax.ecocollections.api.setCollectionCount
-import com.exanthiax.ecocollections.api.setCollectionTier
-import com.exanthiax.ecocollections.collections.Collections
 import org.bukkit.command.CommandSender
 import wiki.ecohub.core.command.CommandBuilder
 
@@ -14,7 +11,7 @@ private const val DEFAULT_MAX_TIER = 10
 
 private val countCompletions = listOf("0", "1", "10", "100", "1000")
 
-internal fun CommandBuilder<CommandSender>.setCommand() = subcommand(
+internal fun CommandBuilder<CommandSender>.setCommand(services: CommandServices) = subcommand(
     name = "set",
     permission = "ecocollections.command.set"
 ) {
@@ -26,13 +23,13 @@ internal fun CommandBuilder<CommandSender>.setCommand() = subcommand(
         }
 
         val target = knownTarget(args[1])
-        val collection = collection(args[2].lowercase())
+        val collection = collection(services, args[2].lowercase())
         val value = args[VALUE_INDEX]
         val playerName = target.name ?: args[1]
 
         if (mode == "count") {
             val amount = value.toDoubleOrNull() ?: reject("&cInvalid amount: $value")
-            target.setCollectionCount(collection, amount)
+            services.admin.setCount(target, collection, amount)
             sender.sendMessage(
                 message(
                     "commands.set-success",
@@ -43,7 +40,7 @@ internal fun CommandBuilder<CommandSender>.setCommand() = subcommand(
             )
         } else {
             val tier = value.toIntOrNull() ?: reject("&cInvalid tier: $value")
-            target.setCollectionTier(collection, tier)
+            services.admin.setTier(target, collection, tier)
             sender.sendMessage(
                 message(
                     "commands.settier-success",
@@ -59,15 +56,15 @@ internal fun CommandBuilder<CommandSender>.setCommand() = subcommand(
         when (args.size) {
             1 -> listOf("count", "tier")
             2 -> playerNames()
-            VALUE_INDEX -> collectionIds()
-            VALUE_INDEX + 1 -> valueCompletions(mode = args[0].lowercase(), collectionId = args[2].lowercase())
+            VALUE_INDEX -> services.collectionIds()
+            VALUE_INDEX + 1 -> services.valueCompletions(mode = args[0].lowercase(), collectionId = args[2].lowercase())
             else -> emptyList()
         }
     }
 }
 
-private fun valueCompletions(mode: String, collectionId: String): List<String> = when (mode) {
+private fun CommandServices.valueCompletions(mode: String, collectionId: String): List<String> = when (mode) {
     "count" -> countCompletions
-    "tier" -> (0..(Collections.getByID(collectionId)?.maxTier ?: DEFAULT_MAX_TIER)).map { it.toString() }
+    "tier" -> (0..(collections.getCollection(collectionId)?.maxTier ?: DEFAULT_MAX_TIER)).map { it.toString() }
     else -> emptyList()
 }

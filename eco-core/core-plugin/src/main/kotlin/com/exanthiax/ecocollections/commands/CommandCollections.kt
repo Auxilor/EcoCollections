@@ -1,32 +1,30 @@
 package com.exanthiax.ecocollections.commands
 
-import com.exanthiax.ecocollections.EcoCollectionsPlugin
-import com.exanthiax.ecocollections.groups.CollectionGroups
-import com.exanthiax.ecocollections.gui.CollectionsGUI
-import com.exanthiax.ecocollections.gui.GroupGUI
+import com.exanthiax.ecocollections.display.MenuNavigation
 import org.bukkit.entity.Player
 import wiki.ecohub.core.command.command
+import wiki.ecohub.core.plugin.EcoPlugin
 
-internal fun EcoCollectionsPlugin.collectionsCommand() = command(
+internal fun EcoPlugin.collectionsCommand(services: CommandServices, navigation: MenuNavigation) = command(
     name = "collections",
     permission = "ecocollections.command.collections"
 ) {
-    topCommand()
+    topCommand(this@collectionsCommand, services)
 
     executes {
         val player = sender as? Player ?: fail("not-player")
         val groupId = args.firstOrNull()
 
         if (groupId == null) {
-            CollectionsGUI.open(player)
+            navigation.openCollections(player)
         } else {
-            val group = group(groupId.lowercase())
+            val group = group(services, groupId.lowercase())
 
             if (!group.canAccess(player)) {
                 fail("no-permission")
             }
 
-            GroupGUI.open(player, group)
+            navigation.openGroup(player, group)
         }
     }
 
@@ -36,7 +34,7 @@ internal fun EcoCollectionsPlugin.collectionsCommand() = command(
         if (args.size != 1 || player == null) {
             emptyList()
         } else {
-            CollectionGroups.values().filter { it.canAccess(player) }.map { it.id }
+            services.groups.getGroups().filter { it.canAccess(player) }.map { it.id }
         }
     }
 }

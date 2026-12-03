@@ -1,9 +1,7 @@
 package com.exanthiax.ecocollections.commands
 
-import com.exanthiax.ecocollections.collections.Collection
-import com.exanthiax.ecocollections.collections.Collections
-import com.exanthiax.ecocollections.groups.CollectionGroup
-import com.exanthiax.ecocollections.groups.CollectionGroups
+import com.exanthiax.ecocollections.collections.service.Collection
+import com.exanthiax.ecocollections.groups.service.CollectionGroup
 import org.bukkit.Bukkit
 import org.bukkit.OfflinePlayer
 import org.bukkit.entity.Player
@@ -27,17 +25,17 @@ internal fun CommandContext<*>.onlineTarget(name: String): Player =
 internal fun CommandContext<*>.knownTarget(name: String): OfflinePlayer =
     findKnownPlayer(name) ?: reject(noSuchPlayer(name))
 
-internal fun CommandContext<*>.collection(id: String): Collection =
-    Collections.getByID(id)
+internal fun CommandContext<*>.collection(services: CommandServices, id: String): Collection =
+    services.collections.getCollection(id)
         ?: reject(plugin.langYml.getString("commands.no-such-collection").replace(oldValue = "%id%", newValue = id))
 
-internal fun CommandContext<*>.group(id: String): CollectionGroup =
-    CollectionGroups.getByID(id)
+internal fun CommandContext<*>.group(services: CommandServices, id: String): CollectionGroup =
+    services.groups.getGroup(id)
         ?: reject(plugin.langYml.getString("commands.no-such-group").replace(oldValue = "%id%", newValue = id))
 
 private fun CommandContext<*>.noSuchPlayer(name: String): String =
     plugin.langYml.getString("commands.no-such-player").replace(oldValue = "%name%", newValue = name)
 
-internal fun collectionIds(): List<String> = Collections.values().map { it.id }
+internal fun CommandServices.collectionIds(): List<String> = collections.getCollections().map { it.id }
 
-internal fun groupIds(): List<String> = CollectionGroups.values().map { it.id }
+internal fun CommandServices.groupIds(): List<String> = groups.getGroups().map { it.id }

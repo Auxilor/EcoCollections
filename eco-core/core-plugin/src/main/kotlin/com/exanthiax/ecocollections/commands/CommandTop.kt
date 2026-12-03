@@ -1,24 +1,25 @@
 package com.exanthiax.ecocollections.commands
 
-import com.exanthiax.ecocollections.collections.Collections
 import org.bukkit.command.CommandSender
 import wiki.ecohub.core.command.CommandBuilder
+import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.modules.leaderboards.Leaderboard
 import wiki.ecohub.modules.leaderboards.TopListing
 import wiki.ecohub.modules.leaderboards.topSubcommand
-import com.exanthiax.ecocollections.plugin as ecoCollections
 
 /**
  * `top [page]` shows the totals leaderboard, `top <collection> [page]` one collection's.
  */
-internal fun CommandBuilder<CommandSender>.topCommand() {
+internal fun CommandBuilder<CommandSender>.topCommand(plugin: EcoPlugin, services: CommandServices) {
     topSubcommand(
         permission = "ecocollections.command.top",
         invalidKey = "commands.no-such-collection",
-        ids = ::collectionIds,
-        listing = { id -> Collections.getByID(id)?.let { amounts(it.leaderboard, it.name) } },
+        ids = services::collectionIds,
+        listing = { id ->
+            services.collections.getCollection(id)?.let { amounts(services.leaderboards.boardOf(it), it.name) }
+        },
         defaultListing = {
-            amounts(ecoCollections.totalsLeaderboard, ecoCollections.langYml.getString("top.totals-name"))
+            amounts(services.leaderboards.totals, plugin.langYml.getString("top.totals-name"))
         }
     )
 }

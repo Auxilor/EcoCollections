@@ -1,6 +1,5 @@
 package com.exanthiax.ecocollections.commands
 
-import com.exanthiax.ecocollections.api.giveCollectionCount
 import org.bukkit.command.CommandSender
 import wiki.ecohub.core.command.CommandBuilder
 import wiki.ecohub.game.entity.runOwned
@@ -9,7 +8,7 @@ private val amountCompletions = listOf("1", "10", "100", "1000")
 
 private const val AMOUNT_ARGS = 3
 
-internal fun CommandBuilder<CommandSender>.giveCommand() = subcommand(
+internal fun CommandBuilder<CommandSender>.giveCommand(services: CommandServices) = subcommand(
     name = "give",
     permission = "ecocollections.command.give"
 ) {
@@ -20,10 +19,10 @@ internal fun CommandBuilder<CommandSender>.giveCommand() = subcommand(
 
         val amount = args[2].toDoubleOrNull() ?: reject("&cInvalid amount: ${args[2]}")
         val target = onlineTarget(args[0])
-        val collection = collection(args[1].lowercase())
+        val collection = collection(services, args[1].lowercase())
 
         target.runOwned(plugin) {
-            target.giveCollectionCount(collection, amount)
+            services.progress.giveCount(target, collection, amount)
             sender.sendMessage(
                 message(
                     "commands.give-success",
@@ -38,7 +37,7 @@ internal fun CommandBuilder<CommandSender>.giveCommand() = subcommand(
     completes {
         when (args.size) {
             1 -> playerNames()
-            2 -> collectionIds()
+            2 -> services.collectionIds()
             AMOUNT_ARGS -> amountCompletions
             else -> emptyList()
         }

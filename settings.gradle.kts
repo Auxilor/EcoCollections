@@ -14,4 +14,5 @@ plugins {
 rootProject.name = "EcoCollections"
 
 include(":eco-core")
+include(":eco-core:core-api")
 include(":eco-core:core-plugin")
