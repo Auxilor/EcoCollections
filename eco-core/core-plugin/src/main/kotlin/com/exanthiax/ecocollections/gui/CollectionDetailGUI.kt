@@ -12,6 +12,7 @@ import wiki.ecohub.modules.menus.addCustomSlots
 import wiki.ecohub.modules.menus.addPageChanger
 import wiki.ecohub.modules.menus.component.ConfigButton
 import wiki.ecohub.modules.menus.component.addComponent
+import wiki.ecohub.modules.menus.getGUIRows
 import wiki.ecohub.modules.menus.getSlotLocations
 import wiki.ecohub.modules.menus.menu
 import wiki.ecohub.modules.menus.page.PageChanger
@@ -25,7 +26,7 @@ object CollectionDetailGUI {
     fun open(player: Player, collection: Collection) {
         val titleTemplate = plugin.configYml.getString("gui.detail.title")
             .replace("%collection_name%", collection.name)
-        val rows = plugin.configYml.getInt("gui.detail.rows")
+        val rows = plugin.configYml.getGUIRows("gui.detail")
 
         val playerTier = player.getCollectionTier(collection)
         val playerCount = player.getCollectionCount(collection)

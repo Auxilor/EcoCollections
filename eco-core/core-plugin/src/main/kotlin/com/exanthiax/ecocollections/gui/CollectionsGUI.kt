@@ -14,6 +14,7 @@ import wiki.ecohub.modules.menus.addPage
 import wiki.ecohub.modules.menus.addPageChanger
 import wiki.ecohub.modules.menus.component.addComponent
 import wiki.ecohub.modules.menus.component.closeButton
+import wiki.ecohub.modules.menus.getGUIRows
 import wiki.ecohub.modules.menus.menu
 import wiki.ecohub.modules.menus.onLeftClick
 import wiki.ecohub.modules.menus.page.PageChanger
@@ -63,7 +64,7 @@ object CollectionsGUI {
 
     private fun openRootGUI(player: Player) {
         val titleTemplate = plugin.configYml.getString("gui.collections.title")
-        val rows = plugin.configYml.getInt("gui.collections.rows")
+        val rows = plugin.configYml.getGUIRows("gui.collections")
 
         val visibleGroups = CollectionGroups.values().filter {
             !it.isHidden && it.canAccess(player)

@@ -20,6 +20,7 @@ import wiki.ecohub.modules.menus.addPage
 import wiki.ecohub.modules.menus.addPageChanger
 import wiki.ecohub.modules.menus.component.ConfigButton
 import wiki.ecohub.modules.menus.component.addComponent
+import wiki.ecohub.modules.menus.getGUIRows
 import wiki.ecohub.modules.menus.getSlotLocations
 import wiki.ecohub.modules.menus.menu
 import wiki.ecohub.modules.menus.onLeftClick
@@ -41,7 +42,7 @@ object GroupGUI {
     fun open(player: Player, group: CollectionGroup, bypassMode: Boolean = false, page: Int = 1) {
         val titleTemplate = plugin.configYml.getString("gui.group.title")
             .replace("%group_name%", group.name)
-        val rows = plugin.configYml.getInt("gui.group.rows")
+        val rows = plugin.configYml.getGUIRows("gui.group")
 
         val collectionsInGroup = CollectionsGUI.getCollectionsInGroup(group)
         val showLeaderboardRank = plugin.configYml.getBool("leaderboards.show-in-group-gui")
