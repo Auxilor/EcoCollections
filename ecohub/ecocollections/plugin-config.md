@@ -37,7 +37,6 @@ collections:
 gui:
   collections:
     title: "&8Collections (%page%/%max_page%)" # Supports %page% and %max_page% placeholders
-    rows: 6
     mask:
       materials:
         - black_stained_glass_pane
@@ -86,7 +85,6 @@ gui:
 
   group:
     title: "&8%group_name% (%page%/%max_page%)" # Supports %group_name%, %page% and %max_page% placeholders
-    rows: 6
     mask:
       materials:
         - black_stained_glass_pane
@@ -142,7 +140,6 @@ gui:
 
   detail:
     title: "&8%collection_name% Collection (%page%/%max_page%)" # Supports %collection_name%, %page% and %max_page% placeholders
-    rows: 6
     mask:
       materials:
         - black_stained_glass_pane
