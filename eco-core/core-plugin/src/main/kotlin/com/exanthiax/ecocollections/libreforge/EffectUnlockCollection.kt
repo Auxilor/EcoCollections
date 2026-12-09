@@ -30,7 +30,11 @@ class EffectUnlockCollection(
     )
 
     override val arguments = arguments {
-        require("collection", "You must specify the collection!", Config::getString) {
+        require(
+            name = "collection",
+            message = "You must specify the collection!",
+            getter = Config::getString
+        ) {
             collections.getCollection(it.lowercase()) != null
         }
         describe(
@@ -42,7 +46,9 @@ class EffectUnlockCollection(
 
     override fun onTrigger(config: Config, data: TriggerData, compileData: NoCompileData): Boolean {
         val player = data.player ?: return false
-        val collection = collections.getCollection(config.getString("collection").lowercase()) ?: return false
-        return !store.isUnlocked(player, collection) && unlocks.forceUnlock(player, collection)
+        return collections.getCollection(config.getString("collection").lowercase())
+            ?.let { collection ->
+                !store.isUnlocked(player, collection) && unlocks.forceUnlock(player, collection)
+            } == true
     }
 }

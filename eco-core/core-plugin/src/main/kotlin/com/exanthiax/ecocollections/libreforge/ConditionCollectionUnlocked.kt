@@ -21,7 +21,11 @@ class ConditionCollectionUnlocked(
     override val categories = setOf("player")
 
     override val arguments = arguments {
-        require("collection", "You must specify the collection!", Config::getString) {
+        require(
+            name = "collection",
+            message = "You must specify the collection!",
+            getter = Config::getString
+        ) {
             collections.getCollection(it.lowercase()) != null
         }
         describe(
@@ -38,7 +42,7 @@ class ConditionCollectionUnlocked(
         compileData: NoCompileData
     ): Boolean {
         val player = dispatcher.get<Player>() ?: return false
-        val collection = collections.getCollection(config.getString("collection").lowercase()) ?: return false
-        return unlocks.isUnlocked(player, collection)
+        return collections.getCollection(config.getString("collection").lowercase())
+            ?.let { collection -> unlocks.isUnlocked(player, collection) } == true
     }
 }
