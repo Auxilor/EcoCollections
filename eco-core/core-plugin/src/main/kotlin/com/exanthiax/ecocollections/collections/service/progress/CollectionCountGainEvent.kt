@@ -3,7 +3,7 @@ package com.exanthiax.ecocollections.collections.service.progress
 import com.exanthiax.ecocollections.api.event.PlayerCollectionCountGainEvent
 import com.exanthiax.ecocollections.collections.service.Collection
 import org.bukkit.entity.Player
-import wiki.ecohub.modules.progression.XpGainEvent
+import wiki.ecohub.modules.progression.level.XpGainEvent
 
 /** [PlayerCollectionCountGainEvent] as the progression module's XP gain event, for the collection levelled kind. */
 class CollectionCountGainEvent(

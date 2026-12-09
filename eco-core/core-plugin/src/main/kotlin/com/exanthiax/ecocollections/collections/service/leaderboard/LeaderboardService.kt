@@ -3,8 +3,8 @@ package com.exanthiax.ecocollections.collections.service.leaderboard
 import com.exanthiax.ecocollections.api.collection.Collection
 import com.exanthiax.ecocollections.api.leaderboard.LeaderboardsManager
 import org.bukkit.OfflinePlayer
-import wiki.ecohub.modules.leaderboards.Leaderboard
-import wiki.ecohub.modules.leaderboards.LeaderboardRank
+import wiki.ecohub.modules.leaderboards.leaderboard.Leaderboard
+import wiki.ecohub.modules.leaderboards.leaderboard.LeaderboardRank
 import java.util.logging.Level
 import java.util.logging.Logger
 

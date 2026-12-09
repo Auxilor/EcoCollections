@@ -3,7 +3,7 @@ package com.exanthiax.ecocollections.collections.service.progress
 import com.exanthiax.ecocollections.collections.service.Collection
 import org.bukkit.entity.Player
 import wiki.ecohub.game.entity.toDispatcher
-import wiki.ecohub.modules.progression.LevelUpDispatcher
+import wiki.ecohub.modules.progression.level.LevelUpDispatcher
 import wiki.ecohub.rules.trigger.DispatchedTrigger
 import wiki.ecohub.rules.trigger.Trigger
 import wiki.ecohub.rules.trigger.TriggerData

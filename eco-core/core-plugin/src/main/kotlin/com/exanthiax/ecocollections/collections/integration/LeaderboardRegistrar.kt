@@ -5,11 +5,11 @@ import com.exanthiax.ecocollections.collections.service.CollectionService
 import com.exanthiax.ecocollections.collections.service.leaderboard.LeaderboardService
 import com.exanthiax.ecocollections.collections.service.progress.ProgressStore
 import wiki.ecohub.core.plugin.EcoPlugin
-import wiki.ecohub.modules.leaderboards.Leaderboard
-import wiki.ecohub.modules.leaderboards.Leaderboards
-import wiki.ecohub.modules.leaderboards.registerCategoryTopPlaceholders
-import wiki.ecohub.modules.leaderboards.registerStandardPlaceholders
-import wiki.ecohub.modules.leaderboards.registerTopPlaceholders
+import wiki.ecohub.modules.leaderboards.leaderboard.Leaderboard
+import wiki.ecohub.modules.leaderboards.leaderboard.Leaderboards
+import wiki.ecohub.modules.leaderboards.placeholder.registerCategoryTopPlaceholders
+import wiki.ecohub.modules.leaderboards.placeholder.registerStandardPlaceholders
+import wiki.ecohub.modules.leaderboards.placeholder.registerTopPlaceholders
 import wiki.ecohub.ui.text.formatEco
 import java.util.UUID
 

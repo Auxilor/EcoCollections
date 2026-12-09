@@ -6,10 +6,10 @@ import com.exanthiax.ecocollections.display.MenuNavigation
 import org.bukkit.entity.Player
 import wiki.ecohub.game.item.Items
 import wiki.ecohub.game.sound.PlayableSound
-import wiki.ecohub.modules.menus.onLeftClick
-import wiki.ecohub.modules.menus.onRightClick
-import wiki.ecohub.modules.menus.onShiftRightClick
-import wiki.ecohub.modules.menus.slot
+import wiki.ecohub.modules.menus.helper.onLeftClick
+import wiki.ecohub.modules.menus.helper.onRightClick
+import wiki.ecohub.modules.menus.helper.onShiftRightClick
+import wiki.ecohub.modules.menus.helper.slot
 import wiki.ecohub.modules.menus.slot.Slot
 import wiki.ecohub.ui.text.StringUtils
 

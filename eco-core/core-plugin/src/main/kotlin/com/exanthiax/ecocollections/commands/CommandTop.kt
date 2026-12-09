@@ -3,9 +3,9 @@ package com.exanthiax.ecocollections.commands
 import org.bukkit.command.CommandSender
 import wiki.ecohub.core.command.CommandBuilder
 import wiki.ecohub.core.plugin.EcoPlugin
-import wiki.ecohub.modules.leaderboards.Leaderboard
-import wiki.ecohub.modules.leaderboards.TopListing
-import wiki.ecohub.modules.leaderboards.topSubcommand
+import wiki.ecohub.modules.leaderboards.leaderboard.Leaderboard
+import wiki.ecohub.modules.leaderboards.command.TopListing
+import wiki.ecohub.modules.leaderboards.command.topSubcommand
 
 /**
  * `top [page]` shows the totals leaderboard, `top <collection> [page]` one collection's.

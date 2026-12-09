@@ -21,7 +21,7 @@ import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.game.item.Items
 import wiki.ecohub.math.evaluateExpression
 import wiki.ecohub.math.toNumeral
-import wiki.ecohub.modules.progression.LevelInjectable
+import wiki.ecohub.modules.progression.level.LevelInjectable
 import wiki.ecohub.rules.chain.Chain
 import wiki.ecohub.rules.chain.NormalExecutorFactory
 import wiki.ecohub.rules.condition.Conditions

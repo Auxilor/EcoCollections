@@ -8,7 +8,7 @@ import org.bukkit.entity.Player
 import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.game.sound.PlayableSound
 import wiki.ecohub.math.toNumeral
-import wiki.ecohub.modules.progression.ProgressionPlaceholders
+import wiki.ecohub.modules.progression.placeholder.ProgressionPlaceholders
 import wiki.ecohub.ui.text.StringUtils
 import wiki.ecohub.ui.text.formatEco
 

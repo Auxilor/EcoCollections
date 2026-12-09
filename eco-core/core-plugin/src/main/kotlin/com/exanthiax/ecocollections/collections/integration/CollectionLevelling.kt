@@ -8,7 +8,7 @@ import com.exanthiax.ecocollections.collections.service.progress.ProgressService
 import com.exanthiax.ecocollections.collections.service.progress.ProgressStore
 import org.bukkit.entity.Player
 import wiki.ecohub.core.plugin.EcoPlugin
-import wiki.ecohub.modules.progression.LevelledKind
+import wiki.ecohub.modules.progression.level.LevelledKind
 import wiki.ecohub.rules.counter.Accumulator
 
 /**

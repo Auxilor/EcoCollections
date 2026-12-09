@@ -8,17 +8,17 @@ import com.exanthiax.ecocollections.groups.service.GroupService
 import org.bukkit.entity.Player
 import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.game.sound.PlayableSound
-import wiki.ecohub.modules.menus.addCustomSlot
-import wiki.ecohub.modules.menus.addPage
-import wiki.ecohub.modules.menus.addPageChanger
+import wiki.ecohub.modules.menus.helper.addCustomSlot
+import wiki.ecohub.modules.menus.helper.addPage
+import wiki.ecohub.modules.menus.helper.addPageChanger
 import wiki.ecohub.modules.menus.component.addComponent
 import wiki.ecohub.modules.menus.component.closeButton
-import wiki.ecohub.modules.menus.getGUIRows
-import wiki.ecohub.modules.menus.menu
-import wiki.ecohub.modules.menus.onLeftClick
+import wiki.ecohub.modules.menus.helper.getGUIRows
+import wiki.ecohub.modules.menus.helper.menu
+import wiki.ecohub.modules.menus.helper.onLeftClick
 import wiki.ecohub.modules.menus.page.PageChanger
-import wiki.ecohub.modules.menus.setMask
-import wiki.ecohub.modules.menus.slot
+import wiki.ecohub.modules.menus.helper.setMask
+import wiki.ecohub.modules.menus.helper.slot
 import wiki.ecohub.modules.menus.slot.Slot
 import wiki.ecohub.ui.text.StringUtils
 
