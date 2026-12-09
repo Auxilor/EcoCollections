@@ -1,12 +1,5 @@
 <?xml version="1.0" ?>
 <SmellBaseline>
   <ManuallySuppressedIssues/>
-  <CurrentIssues>
-    <ID>ReturnCount:ConditionCollectionComplete.kt:ConditionCollectionComplete$override fun isMet: Boolean</ID>
-    <ID>ReturnCount:ConditionCollectionUnlocked.kt:ConditionCollectionUnlocked$override fun isMet: Boolean</ID>
-    <ID>ReturnCount:EffectUnlockCollection.kt:EffectUnlockCollection$override fun onTrigger: Boolean</ID>
-    <ID>UnnamedParameterUse:ConditionCollectionComplete.kt:ConditionCollectionComplete$require</ID>
-    <ID>UnnamedParameterUse:ConditionCollectionUnlocked.kt:ConditionCollectionUnlocked$require</ID>
-    <ID>UnnamedParameterUse:EffectUnlockCollection.kt:EffectUnlockCollection$require</ID>
-  </CurrentIssues>
+  <CurrentIssues/>
 </SmellBaseline>
