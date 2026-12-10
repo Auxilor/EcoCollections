@@ -1,0 +1,169 @@
+# German text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  prefix: "&f[&6EcoCollections&f] "
+  no-permission: "&cDazu hast du keine Berechtigung!"
+  not-player: "&cDieser Befehl kann nur von einem Spieler ausgeführt werden!"
+  tier-up:
+    chat: "&6&lSAMMLUNGSSTUFE AUFGESTIEGEN! &r&f%collection_name% &7→ &e%tier_numeral%"
+    title: "&6&l%collection_name%"
+    subtitle: "&fStufe &e%previous_tier_numeral% &7➜ &e%tier_numeral%"
+  complete:
+    chat: "&6&lSAMMLUNG MAXIMIERT! &r&f%collection_name%"
+    title: "&6&lMAXIMIERT!"
+    subtitle: "&f%collection_name%"
+    broadcast: "&6%player% &fhat die Sammlung %collection_name% &fmaximiert!"
+  unlock:
+    chat: "&a&lFREIGESCHALTET! &r&fDu kannst jetzt in &e%collection_name%&f vorankommen."
+    title: "&a&lFreigeschaltet"
+    subtitle: "&f%collection_name%"
+  count-up:
+    chat: "&a&e%amount% &azu &e%collection_name%&a hinzugefügt."
+    title: "&e%collection_name%"
+    subtitle: "&a+%amount%"
+  manual-collect-denied:
+    chat: "&cDu kannst gerade keine Items sammeln."
+    title: "&cSammeln verweigert"
+    subtitle: "&7Bedingungen nicht erfüllt"
+
+placeholders:
+  completed-true: "&aJa"
+  completed-false: "&cNein"
+  unlocked-true: "&aJa"
+  unlocked-false: "&cNein"
+  max-tier: "&6MAX"
+  unlock-requirement-line: "&8» &7%requirement%"
+
+top-line-format: "&7%rank%. &f%player% &7- &e%value%"
+
+top:
+  empty-position: "&7—"
+  totals-name: "&eStufen gesamt"
+  format:
+    - "&8▬▬▬▬ &6Rangliste: %collection% &8▬▬▬▬"
+    - "%lines%"
+
+commands:
+  reloaded: "In %time%ms neu geladen! %count% Sammlungen geladen."
+  give-success: "&a&e%amount% &azur Sammlung &e%collection% &avon &e%player%&a hinzugefügt."
+  set-success: "&aAnzahl der Sammlung &e%collection% &avon &e%player%&a auf &e%amount%&a gesetzt."
+  settier-success: "&aStufe der Sammlung &e%collection% &avon &e%player%&a auf &e%tier%&a gesetzt."
+  reset-success: "&aSammlung &e%collection% &avon &e%player%&a zurückgesetzt."
+  unlock-success: "&a&e%collection% &afür &e%player%&a freigeschaltet."
+  unlock-cancelled: "&cDas Freischalten von &e%collection% &cfür &e%player% &cwurde von einem anderen Plugin abgebrochen."
+  already-unlocked: "&e%collection% &cvon &e%player%&c ist bereits freigeschaltet."
+  no-such-collection: "&cKeine Sammlung mit der ID &e%id%&c."
+  no-such-player: "&cKein Spieler mit dem Namen &e%name%&c."
+  no-such-group: "&cKeine Gruppe mit der ID &e%id%&c."
+  group-no-permission: "&e%player% &chat keine Berechtigung, &e%group%&c zu öffnen."
+
+groups:
+  default-group-name: "&7Sammlungen"
+  progress: "&7Fortschritt: &e%maxed%&7/&e%total% &7maximiert"
+
+leaderboard-rank-exact: "&7Dein Rang: &e#%rank%"
+leaderboard-rank-percent: "&7Dein Rang: &eTop %percent%%"
+leaderboard-rank-unranked: "&7Dein Rang: &8Nicht platziert"
+
+lore:
+  manual-collect-one:
+    - "&7Rechtsklick: Eins sammeln"
+  manual-collect-all:
+    - "&7Shift + Rechtsklick: Alles sammeln"
+
+configs:
+  config:
+    gui:
+      collections:
+        title: "&8Sammlungen (%page%/%max_page%)"
+        close:
+          name: "&cSchließen"
+        prev-page:
+          name:
+            active: "&fVorherige Seite"
+            inactive: "&7Vorherige Seite"
+        next-page:
+          name:
+            active: "&fNächste Seite"
+            inactive: "&7Nächste Seite"
+      group:
+        back:
+          name: "&fZurück"
+        prev-page:
+          name:
+            active: "&fVorherige Seite"
+            inactive: "&7Vorherige Seite"
+        next-page:
+          name:
+            active: "&fNächste Seite"
+            inactive: "&7Nächste Seite"
+        collect-all:
+          name: "&aAlles sammeln"
+      detail:
+        title: "&8Sammlung %collection_name% (%page%/%max_page%)"
+        progression-slots:
+          completed:
+            name: "&6Stufe %tier_numeral% &8- &6&lMAXIMIERT"
+            lore:
+              - "&7Benötigt: &e%required% &7Items"
+              - "&6&lSammlung abgeschlossen!"
+              - ""
+              - "&7Belohnungen:"
+              - "%rewards%"
+          reached:
+            name: "&aStufe %tier_numeral%"
+            lore:
+              - "&7Benötigt: &e%required% &7Items"
+              - "&a&lAbgeschlossen"
+              - ""
+              - "&7Belohnungen:"
+              - "%rewards%"
+          in-progress:
+            name: "&eStufe %tier_numeral%"
+            lore:
+              - "&7Benötigt: &e%required% &7Items"
+              - "&7Fortschritt: &e%count%&7/&e%required% &8(&e%percent%%&8)"
+              - ""
+              - "&7Belohnungen:"
+              - "%rewards%"
+          locked:
+            name: "&7Stufe %tier_numeral%"
+            lore:
+              - "&7Benötigt: &e%required% &7Items"
+              - ""
+              - "&7Belohnungen:"
+              - "%rewards%"
+        buttons:
+          prev-page:
+            name:
+              active: "&fVorherige Seite"
+              inactive: "&7Vorherige Seite"
+          next-page:
+            name:
+              active: "&fNächste Seite"
+              inactive: "&7Nächste Seite"
+          back:
+            name: "&fSammlungen"
+          rank:
+            name: "&7Deine Platzierung"
+      locked:
+        icon:
+          lore:
+            - "&8Gesperrt"
+            - ""
+            - "&7Freischaltbedingungen:"
+            - "%unlock_requirements%"
+            - ""
+            - "&cDu hast diese Sammlung noch nicht freigeschaltet."
