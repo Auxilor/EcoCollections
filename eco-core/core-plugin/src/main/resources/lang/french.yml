@@ -44,7 +44,6 @@ placeholders:
   unlocked-true: "&aOui"
   unlocked-false: "&cNon"
   max-tier: "&6MAX"
-  locked-name: "&7&l? ? ?"
   unlock-requirement-line: "&8» &7%requirement%"
 
 top-line-format: "&7%rank%. &f%player% &7- &e%value%"
@@ -71,7 +70,6 @@ commands:
   group-no-permission: "&e%player% &cn'a pas la permission d'ouvrir &e%group%&c."
 
 groups:
-  uncategorized-name: "&7Sans catégorie"
   default-group-name: "&7Collections"
   progress: "&7Progression : &e%maxed%&7/&e%total% &7au max"
 

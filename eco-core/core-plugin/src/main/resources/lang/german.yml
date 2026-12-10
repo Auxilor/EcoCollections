@@ -44,7 +44,6 @@ placeholders:
   unlocked-true: "&aJa"
   unlocked-false: "&cNein"
   max-tier: "&6MAX"
-  locked-name: "&7&l? ? ?"
   unlock-requirement-line: "&8» &7%requirement%"
 
 top-line-format: "&7%rank%. &f%player% &7- &e%value%"
@@ -71,7 +70,6 @@ commands:
   group-no-permission: "&e%player% &chat keine Berechtigung, &e%group%&c zu öffnen."
 
 groups:
-  uncategorized-name: "&7Ohne Kategorie"
   default-group-name: "&7Sammlungen"
   progress: "&7Fortschritt: &e%maxed%&7/&e%total% &7maximiert"
 

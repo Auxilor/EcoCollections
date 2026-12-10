@@ -44,7 +44,6 @@ placeholders:
   unlocked-true: "&aEvet"
   unlocked-false: "&cHayır"
   max-tier: "&6MAKS"
-  locked-name: "&7&l? ? ?"
   unlock-requirement-line: "&8» &7%requirement%"
 
 top-line-format: "&7%rank%. &f%player% &7- &e%value%"
@@ -71,7 +70,6 @@ commands:
   group-no-permission: "&e%player% &cadlı oyuncunun &e%group%&c açma izni yok."
 
 groups:
-  uncategorized-name: "&7Kategorisiz"
   default-group-name: "&7Koleksiyonlar"
   progress: "&7İlerleme: &e%maxed%&7/&e%total% &7maksimumda"
 
