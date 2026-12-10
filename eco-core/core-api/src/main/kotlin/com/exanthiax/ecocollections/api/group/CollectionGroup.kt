@@ -2,7 +2,9 @@ package com.exanthiax.ecocollections.api.group
 
 import org.bukkit.entity.Player
 
+/** A collection group loaded from config. */
 interface CollectionGroup {
+    /** The group's config id. */
     val id: String
 
     /** The display name, as configured. */

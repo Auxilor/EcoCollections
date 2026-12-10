@@ -9,6 +9,7 @@ import org.bukkit.event.player.PlayerEvent
 /** A player unlocks a collection, by its conditions, an effect or a command. Cancelling keeps it locked. */
 class PlayerCollectionUnlockEvent(
     player: Player,
+    /** The collection unlocked. */
     val collection: Collection
 ) : PlayerEvent(player), Cancellable {
     private var cancelled = false
@@ -21,9 +22,15 @@ class PlayerCollectionUnlockEvent(
 
     override fun getHandlers(): HandlerList = getHandlerList()
 
+    /** Bukkit handler list holder. */
     companion object {
         private val handlers = HandlerList()
 
+        /**
+         * Get the handler list.
+         *
+         * @return The handler list.
+         */
         @JvmStatic
         fun getHandlerList(): HandlerList = handlers
     }

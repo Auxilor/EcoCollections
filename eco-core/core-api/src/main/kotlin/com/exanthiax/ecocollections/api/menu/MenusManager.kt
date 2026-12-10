@@ -4,6 +4,7 @@ import com.exanthiax.ecocollections.api.collection.Collection
 import com.exanthiax.ecocollections.api.group.CollectionGroup
 import org.bukkit.entity.Player
 
+/** Opening the collection menus. */
 interface MenusManager {
     /** The menu listing every group the player can open. */
     fun openCollectionsMenu(player: Player)

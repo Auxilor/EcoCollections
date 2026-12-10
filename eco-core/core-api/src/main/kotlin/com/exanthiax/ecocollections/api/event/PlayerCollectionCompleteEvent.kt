@@ -9,6 +9,7 @@ import org.bukkit.event.player.PlayerEvent
 /** A player reaches the last tier of a collection. Cancelling leaves it not complete. */
 class PlayerCollectionCompleteEvent(
     player: Player,
+    /** The collection completed. */
     val collection: Collection
 ) : PlayerEvent(player), Cancellable {
     private var cancelled = false
@@ -21,9 +22,15 @@ class PlayerCollectionCompleteEvent(
 
     override fun getHandlers(): HandlerList = getHandlerList()
 
+    /** Bukkit handler list holder. */
     companion object {
         private val handlers = HandlerList()
 
+        /**
+         * Get the handler list.
+         *
+         * @return The handler list.
+         */
         @JvmStatic
         fun getHandlerList(): HandlerList = handlers
     }

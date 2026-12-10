@@ -1,6 +1,8 @@
 package com.exanthiax.ecocollections.api.collection
 
+/** A collection loaded from config. */
 interface Collection {
+    /** The collection's config id. */
     val id: String
 
     /** The display name, formatted. */

@@ -9,6 +9,12 @@ import org.bukkit.event.HandlerList
 /**
  * Fired after a count is set directly, by a command or the API, with the tier and completion that
  * count reaches. Asynchronous when fired off a server thread, as Bukkit requires.
+ *
+ * @property player The player whose count was set.
+ * @property collection The collection.
+ * @property previousCount The count before.
+ * @property count The new count.
+ * @property tier The tier the new count reaches.
  */
 @Suppress("F010")
 class CollectionCountSetEvent(
@@ -20,9 +26,15 @@ class CollectionCountSetEvent(
 ) : Event(!Bukkit.isPrimaryThread()) {
     override fun getHandlers(): HandlerList = HANDLERS
 
+    /** Bukkit handler list holder. */
     companion object {
         private val HANDLERS = HandlerList()
 
+        /**
+         * Get the handler list.
+         *
+         * @return The handler list.
+         */
         @JvmStatic
         fun getHandlerList(): HandlerList = HANDLERS
     }

@@ -9,8 +9,11 @@ import org.bukkit.event.player.PlayerEvent
 /** A player reaches [tier] in a collection. Cancelling stops the climb at [previousTier]. */
 open class PlayerCollectionTierUpEvent(
     player: Player,
+    /** The collection. */
     val collection: Collection,
+    /** The tier before. */
     val previousTier: Int,
+    /** The tier reached. */
     val tier: Int
 ) : PlayerEvent(player), Cancellable {
     private var cancelled = false
@@ -23,9 +26,15 @@ open class PlayerCollectionTierUpEvent(
 
     override fun getHandlers(): HandlerList = getHandlerList()
 
+    /** Bukkit handler list holder. */
     companion object {
         private val handlers = HandlerList()
 
+        /**
+         * Get the handler list.
+         *
+         * @return The handler list.
+         */
         @JvmStatic
         fun getHandlerList(): HandlerList = handlers
     }

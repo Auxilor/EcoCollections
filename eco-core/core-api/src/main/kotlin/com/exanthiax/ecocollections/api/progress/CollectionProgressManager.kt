@@ -4,9 +4,12 @@ import com.exanthiax.ecocollections.api.collection.Collection
 import org.bukkit.OfflinePlayer
 import org.bukkit.entity.Player
 
+/** Players' counts, tiers, completions and unlocks. */
 interface CollectionProgressManager {
+    /** The player's count in [collection]. */
     fun getCount(player: OfflinePlayer, collection: Collection): Double
 
+    /** The tier the player has reached in [collection]; 0 for none. */
     fun getTier(player: OfflinePlayer, collection: Collection): Int
 
     /** If the player has reached the max tier and the completion was not cancelled. */
