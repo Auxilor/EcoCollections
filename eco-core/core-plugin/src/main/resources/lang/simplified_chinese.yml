@@ -1,0 +1,169 @@
+# Simplified Chinese text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  prefix: "&f[&6EcoCollections&f] "
+  no-permission: "&c你没有权限这样做！"
+  not-player: "&c该命令只能由玩家执行！"
+  tier-up:
+    chat: "&6&l收藏阶级提升！&r&f%collection_name% &7→ &e%tier_numeral%"
+    title: "&6&l%collection_name%"
+    subtitle: "&f阶级 &e%previous_tier_numeral% &7➜ &e%tier_numeral%"
+  complete:
+    chat: "&6&l收藏已满级！&r&f%collection_name%"
+    title: "&6&l已满级！"
+    subtitle: "&f%collection_name%"
+    broadcast: "&6%player% &f已将 %collection_name% &f收藏升至满级！"
+  unlock:
+    chat: "&a&l已解锁！&r&f你现在可以推进 &e%collection_name%&f 了。"
+    title: "&a&l已解锁"
+    subtitle: "&f%collection_name%"
+  count-up:
+    chat: "&a已为 &e%collection_name%&a 增加 &e%amount%&a。"
+    title: "&e%collection_name%"
+    subtitle: "&a+%amount%"
+  manual-collect-denied:
+    chat: "&c你现在无法收集物品。"
+    title: "&c收集被拒绝"
+    subtitle: "&7未满足条件"
+
+placeholders:
+  completed-true: "&a是"
+  completed-false: "&c否"
+  unlocked-true: "&a是"
+  unlocked-false: "&c否"
+  max-tier: "&6满级"
+  unlock-requirement-line: "&8» &7%requirement%"
+
+top-line-format: "&7%rank%. &f%player% &7- &e%value%"
+
+top:
+  empty-position: "&7—"
+  totals-name: "&e总阶级"
+  format:
+    - "&8▬▬▬▬ &6%collection% 排行榜 &8▬▬▬▬"
+    - "%lines%"
+
+commands:
+  reloaded: "已在 %time%ms 内重载！已加载 %count% 个收藏。"
+  give-success: "&a已为 &e%player%&a 的 &e%collection% &a收藏增加 &e%amount%&a。"
+  set-success: "&a已将 &e%player%&a 的 &e%collection% &a数量设为 &e%amount%&a。"
+  settier-success: "&a已将 &e%player%&a 的 &e%collection% &a阶级设为 &e%tier%&a。"
+  reset-success: "&a已重置 &e%player%&a 的 &e%collection% &a收藏。"
+  unlock-success: "&a已为 &e%player%&a 解锁 &e%collection%&a。"
+  unlock-cancelled: "&c为 &e%player% &c解锁 &e%collection% &c的操作被另一个插件取消。"
+  already-unlocked: "&e%player%&c 的 &e%collection% &c已经解锁。"
+  no-such-collection: "&c没有 ID 为 &e%id%&c 的收藏。"
+  no-such-player: "&c没有名为 &e%name%&c 的玩家。"
+  no-such-group: "&c没有 ID 为 &e%id%&c 的分组。"
+  group-no-permission: "&e%player% &c没有权限打开 &e%group%&c。"
+
+groups:
+  default-group-name: "&7收藏"
+  progress: "&7进度：&e%maxed%&7/&e%total% &7已满级"
+
+leaderboard-rank-exact: "&7你的排名：&e#%rank%"
+leaderboard-rank-percent: "&7你的排名：&e前 %percent%%"
+leaderboard-rank-unranked: "&7你的排名：&8未上榜"
+
+lore:
+  manual-collect-one:
+    - "&7右键：收集一个"
+  manual-collect-all:
+    - "&7Shift + 右键：全部收集"
+
+configs:
+  config:
+    gui:
+      collections:
+        title: "&8收藏 (%page%/%max_page%)"
+        close:
+          name: "&c关闭"
+        prev-page:
+          name:
+            active: "&f上一页"
+            inactive: "&7上一页"
+        next-page:
+          name:
+            active: "&f下一页"
+            inactive: "&7下一页"
+      group:
+        back:
+          name: "&f返回"
+        prev-page:
+          name:
+            active: "&f上一页"
+            inactive: "&7上一页"
+        next-page:
+          name:
+            active: "&f下一页"
+            inactive: "&7下一页"
+        collect-all:
+          name: "&a全部收集"
+      detail:
+        title: "&8%collection_name% 收藏 (%page%/%max_page%)"
+        progression-slots:
+          completed:
+            name: "&6阶级 %tier_numeral% &8- &6&l已满级"
+            lore:
+              - "&7需要：&e%required% &7个物品"
+              - "&6&l收藏已完成！"
+              - ""
+              - "&7奖励:"
+              - "%rewards%"
+          reached:
+            name: "&a阶级 %tier_numeral%"
+            lore:
+              - "&7需要：&e%required% &7个物品"
+              - "&a&l已完成"
+              - ""
+              - "&7奖励:"
+              - "%rewards%"
+          in-progress:
+            name: "&e阶级 %tier_numeral%"
+            lore:
+              - "&7需要：&e%required% &7个物品"
+              - "&7进度: &e%count%&7/&e%required% &8(&e%percent%%&8)"
+              - ""
+              - "&7奖励:"
+              - "%rewards%"
+          locked:
+            name: "&7阶级 %tier_numeral%"
+            lore:
+              - "&7需要：&e%required% &7个物品"
+              - ""
+              - "&7奖励:"
+              - "%rewards%"
+        buttons:
+          prev-page:
+            name:
+              active: "&f上一页"
+              inactive: "&7上一页"
+          next-page:
+            name:
+              active: "&f下一页"
+              inactive: "&7下一页"
+          back:
+            name: "&f收藏"
+          rank:
+            name: "&7你的排名"
+      locked:
+        icon:
+          lore:
+            - "&8未解锁"
+            - ""
+            - "&7解锁条件:"
+            - "%unlock_requirements%"
+            - ""
+            - "&c你尚未解锁此收藏。"
