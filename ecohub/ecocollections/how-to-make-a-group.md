@@ -3,7 +3,7 @@ title: "How to Make a Group"
 sidebar_position: 2
 ---
 
-A **group** is a category that holds collections together, like Mining or Combat. Players pick a group from the main Collections menu, then browse the collections inside it. A group is a small config: a **display name**, an optional **permission**, and a **GUI** icon. This page covers building one.
+A **group** is a category that holds collections together, like Mining or Combat. Players pick a group from the main Collections menu, then browse the collections inside it. A group is a small config: a **display name**, an optional **permission**, and a **GUI** icon. This page covers making one from scratch.
 
 ## Quick start
 
@@ -19,7 +19,7 @@ A **group** is a category that holds collections together, like Mining or Combat
 
 ## Naming and IDs
 
-The file name (without `.yml`) is the group's ID. This is the ID a collection puts in its `group` field. Item IDs used for `gui.icon` come from the [Item Lookup System](https://plugins.auxilor.io/the-item-lookup-system/items).
+The file name (without `.yml`) is the group's ID. This is the ID a collection puts in its `group` field.
 
 :::warning ID rules
 IDs may only contain lowercase letters, numbers, and underscores (a-z, 0-9, _). No spaces, capitals, or hyphens, or the group will not load.
@@ -38,13 +38,14 @@ Here is a complete group:
 
 ```yaml
 # === Display: name and access ===
-name: "&cCombat" # Shown in the Collections menu
-permission: "" # Permission to see and open the group; blank for no restriction
+name: "&cCombat" # Shown in the Collections menu.
+permission: "" # Permission to see and open the group. Blank for no restriction.
 
 # === GUI: how it appears in the Collections menu ===
 gui:
-  icon: diamond_sword # Item ID from the Item Lookup System
-  position: # Slot in the Collections menu
+  icon: diamond_sword # Item ID from the Item Lookup System.
+  position: # Slot in the Collections menu.
+    page: 1 # Optional. The page of the Collections menu, defaults to 1.
     row: 2
     column: 6
   lore:
@@ -58,8 +59,8 @@ gui:
 The display fields set the group's name and who can access it.
 
 ```yaml
-name: "&cCombat" # Shown in the Collections menu
-permission: "" # Leave blank for no restriction, or set a node like "ecocollections.group.combat"
+name: "&cCombat" # Shown in the Collections menu.
+permission: "" # Leave blank for no restriction, or set a node like "ecocollections.group.combat".
 ```
 
 ### GUI
@@ -68,7 +69,7 @@ The GUI block places the group in the main Collections menu and styles its icon.
 
 ```yaml
 gui:
-  icon: diamond_sword # Item ID from the Item Lookup System
+  icon: diamond_sword # Item ID from the Item Lookup System.
   position:
     row: 2
     column: 6
@@ -84,7 +85,7 @@ Set `gui.hidden: true` to leave a group out of the main Collections menu. The gr
 
 ```yaml
 gui:
-  hidden: true # Defaults to false
+  hidden: true # Defaults to false.
 ```
 
 If a player can see only one group, because every other group is hidden or needs a permission they do not have, `/collections` opens that group straight away, the same as a server with only one group.
@@ -105,4 +106,4 @@ With [manual collect mode](plugin-config#manual-collect-mode) on, the group menu
 
 - **Fill the group:** [How to Make a Collection](how-to-make-a-collection) builds the collections that live inside it.
 - **Style the menus:** [Plugin Config](plugin-config) is the full annotated `config.yml` for the GUIs.
-- **Default examples:** the shipped group configs live [here](https://github.com/Auxilor/EcoCollections/tree/master/eco-core/core-plugin/src/main/resources/groups).
+- **Defaults:** the shipped group configs live [here](https://github.com/Auxilor/EcoCollections/tree/master/eco-core/core-plugin/src/main/resources/groups).

@@ -3,7 +3,7 @@ title: "How to Make a Collection"
 sidebar_position: 1
 ---
 
-A **collection** rewards a player for repeatedly doing one thing, like mining acacia logs or killing zombies. It counts a libreforge **trigger**, advances the player through **tiers** as their count climbs, and runs **effects** at each tier. This page takes you from an empty file to a working collection.
+A **collection** rewards a player for repeatedly doing one thing, like mining acacia logs or killing zombies. It counts a libreforge **trigger**, advances the player through **tiers** as their count climbs, and runs **effects** at each tier. This page covers making one from scratch.
 
 ## Quick start
 
@@ -19,7 +19,7 @@ A **collection** rewards a player for repeatedly doing one thing, like mining ac
 
 ## Naming and IDs
 
-The file name (without `.yml`) is the collection's ID. This is the ID you reference in group configs, effects, and placeholders. Item IDs used for `gui.icon` come from the [Item Lookup System](https://plugins.auxilor.io/the-item-lookup-system/items).
+The file name (without `.yml`) is the collection's ID. This is the ID you reference in group configs, effects, and placeholders.
 
 :::warning ID rules
 IDs may only contain lowercase letters, numbers, and underscores (a-z, 0-9, _). No spaces, capitals, or hyphens, or the collection will not load.
@@ -43,20 +43,21 @@ Here is a complete collection with every part in place:
 
 ```yaml
 # === Display: name, group, and visibility ===
-name: "&6Acacia Collection" # Shown in GUIs
-group: foraging # ID of the group this collection belongs to
-hide-before-tier-1: false # Hide in the GUI until the player reaches tier 1
-hide-when-locked: false # Hide in the GUI until the player unlocks it
+name: "&6Acacia Collection" # Shown in GUIs.
+group: foraging # ID of the group this collection belongs to.
+hide-before-tier-1: false # Hide in the GUI until the player reaches tier 1.
+hide-when-locked: false # Hide in the GUI until the player unlocks it.
 
-description: # Reusable lore, inserted elsewhere via %description%
+description: # Reusable lore, inserted elsewhere via %description%.
   - "&7Chop acacia logs to progress."
   - "&7Tier: &e%tier_numeral%&7/&e%max_tier_numeral%"
   - "&7Progress: &e%count%&7/&e%required% &8(&e%percent%%&8)"
 
 # === GUI: how it appears in the group menu ===
 gui:
-  icon: acacia_log # Item ID from the Item Lookup System
-  position: # Slot in the group GUI
+  icon: acacia_log # Item ID from the Item Lookup System.
+  position: # Slot in the group GUI.
+    page: 1 # Optional. The page of the group GUI, defaults to 1.
     row: 2
     column: 5
   lore:
@@ -66,8 +67,8 @@ gui:
 
 # === Tiers: the count needed for each tier ===
 tier-requirements:
-  - 50 # Tier 1
-  - 100 # Tier 2
+  - 50 # Tier 1.
+  - 100 # Tier 2.
   - 250
   - 500
   - 1000
@@ -81,7 +82,7 @@ tier-requirements:
 count-methods:
   - trigger: mine_block
     filters:
-      player_placed: false # Ignore blocks the player placed, to stop dupe farming
+      player_placed: false # Ignore blocks the player placed, to stop dupe farming.
       blocks:
         - acacia_log
 
@@ -93,19 +94,19 @@ manual-collect:
 
 # === Effects: run on tier-up and completion ===
 tier-up-effects:
-  - tier: all # "all" runs on every tier, or use a specific tier number
+  - tier: all # "all" runs on every tier, or use a specific tier number.
     effects:
       - id: send_message
         args:
           message: "&6Acacia &e%tier_numeral% &freached!"
 
-completion-effects: # Run once, when the final tier is reached
+completion-effects: # Run once, when the final tier is reached.
   - id: give_xp
     args:
       amount: 1000
 
 # === Reward messages and conditions ===
-reward-messages: # Shown in tier-slot lore via %rewards%
+reward-messages: # Shown in tier-slot lore via %rewards%.
   all:
     - " &8» &f+1 Foraging Token"
   5:
@@ -113,8 +114,8 @@ reward-messages: # Shown in tier-slot lore via %rewards%
   10:
     - " &8» &6Acacia Master Title"
 
-conditions: [] # Must be met to gain count
-unlock-conditions: [] # Must be met to unlock the collection
+conditions: [] # Must be met to gain count.
+unlock-conditions: [] # Must be met to unlock the collection. Give each one a description to show in the locked icon's lore.
 ```
 
 ### Display
@@ -122,12 +123,12 @@ unlock-conditions: [] # Must be met to unlock the collection
 The display fields set the name shown in GUIs, the group the collection sits under, and when it is visible.
 
 ```yaml
-name: "&6Acacia Collection" # Shown in GUIs
-group: foraging # Must match an existing group ID
-hide-before-tier-1: false # Hide until the player reaches tier 1
-hide-when-locked: false # Hide until the player unlocks it
+name: "&6Acacia Collection" # Shown in GUIs.
+group: foraging # Must match an existing group ID.
+hide-before-tier-1: false # Hide until the player reaches tier 1.
+hide-when-locked: false # Hide until the player unlocks it.
 
-description: # Reusable lore block, pulled in elsewhere with %description%
+description: # Reusable lore block, pulled in elsewhere with %description%.
   - "&7Chop acacia logs to progress."
   - "&7Tier: &e%tier_numeral%&7/&e%max_tier_numeral%"
   - "&7Progress: &e%count%&7/&e%required% &8(&e%percent%%&8)"
@@ -139,34 +140,34 @@ The GUI block places the collection in its group menu and styles its icon.
 
 ```yaml
 gui:
-  icon: acacia_log # Item ID from the Item Lookup System
+  icon: acacia_log # Item ID from the Item Lookup System.
   position:
     row: 2
     column: 5
   lore:
-    - "%description%" # Inserts the description block above
+    - "%description%" # Inserts the description block above.
     - ""
     - "&8Click to view tiers"
 ```
 
 ### Tiers
 
-Tiers define how many counted items each level needs. Use an explicit list, or a formula for infinite tiers; do not use both.
+Tiers define how many counted items each level needs. Use an explicit list, or a formula with a max tier; do not use both. Each tier must need more than the one before it: a tier that does not is dropped with a warning, along with every tier after it.
 
 ```yaml
-# Option 1: an explicit list, one entry per tier
+# Option 1: an explicit list, one entry per tier.
 tier-requirements:
-  - 50 # Tier 1
-  - 100 # Tier 2
+  - 50 # Tier 1.
+  - 100 # Tier 2.
   - 250
 
-# Option 2: a formula for infinite tiers
-# tier-formula: (2 ^ %level%) * 25
-# max-tier: 100 # Optional; leave out for no cap
+# Option 2: a formula
+# tier-formula: (2 ^ %tier%) * 25
+# max-tier: 100 # Required with tier-formula; the highest tier
 ```
 
 :::info Formula values are expressions
-`tier-formula` is a math expression evaluated with `%level%` set to the tier being calculated.
+`tier-formula` is a math expression evaluated with `%tier%` set to the tier being calculated. `%level%` does not work here. `max-tier` is required with it, or the collection will not load.
 :::
 
 ### Count methods
@@ -175,9 +176,9 @@ Count methods decide what adds to the player's count. Each takes a libreforge **
 
 ```yaml
 count-methods:
-  - trigger: mine_block # Any libreforge trigger
+  - trigger: mine_block # Any libreforge trigger.
     filters:
-      player_placed: false # Ignore player-placed blocks, to stop dupe farming
+      player_placed: false # Ignore player-placed blocks, to stop dupe farming.
       blocks:
         - acacia_log
 ```
@@ -197,14 +198,14 @@ If `collections.manual-collect-mode.enabled` is `true` in [config.yml](plugin-co
 ```yaml
 manual-collect:
   items:
-    - acacia_log # Item IDs from the Item Lookup System
+    - acacia_log # Item IDs from the Item Lookup System.
     - acacia_wood
 ```
 
 Leaving this out, or leaving it empty, means the collection accepts nothing and can never be progressed while manual collect mode is on.
 
 :::warning Items must match exactly
-An item in the player's inventory only counts if it matches the configured item exactly, meta included. A renamed, enchanted, or otherwise modified acacia log will **not** match plain `acacia_log`. To accept a custom item, list its own ID (ItemsAdder, Oraxen, Nexo, and CustomModelData items all work through the [Item Lookup System](https://plugins.auxilor.io/the-item-lookup-system/items)).
+An item in the player's inventory only counts if it matches the configured item exactly, meta included. A renamed, enchanted, or otherwise modified acacia log will **not** match plain `acacia_log`. To accept a custom item, list its own ID (ItemsAdder, Oraxen, Nexo, and CustomModelData items all work through the [Item Lookup System](https://hub.auxilor.io/wiki/eco/the-item-lookup-system-the-item-lookup-system)).
 :::
 
 ### Effects
@@ -213,7 +214,7 @@ Effects run when the player tiers up (`tier-up-effects`) and once when they max 
 
 ```yaml
 tier-up-effects:
-  - tier: all # "all" for every tier, or a specific tier number
+  - tier: all # "all" for every tier, or a specific tier number.
     effects:
       - id: send_message
         args:
@@ -253,8 +254,8 @@ max tier.
 :::danger Effects are their own system
 Effects, conditions, and filters are a shared libreforge system documented separately. To configure them:
 
-- [Configuring an Effect](https://plugins.auxilor.io/effects/configuring-an-effect)
-- [Configuring an Effect Chain](https://plugins.auxilor.io/effects/configuring-a-chain)
+- [Configuring an Effect](https://hub.auxilor.io/wiki/libreforge/configuring-an-effect)
+- [Configuring an Effect Chain](https://hub.auxilor.io/wiki/libreforge/configuring-a-chain)
 :::
 
 ### Reward messages and conditions
@@ -263,20 +264,20 @@ Effects, conditions, and filters are a shared libreforge system documented separ
 
 ```yaml
 reward-messages:
-  all: # Shown on every tier
+  all: # Shown on every tier.
     - " &8» &f+1 Foraging Token"
-  5: # Shown only on tier 5
+  5: # Shown only on tier 5.
     - " &8» &6Acacia Hatchet"
 
-conditions: [] # Unmet: the player keeps the collection visible but gains no count
-unlock-conditions: [] # Unmet: the collection is locked
+conditions: [] # Unmet: the player keeps the collection visible but gains no count.
+unlock-conditions: [] # Unmet: the collection is locked.
 ```
 
 Both gates apply in manual collect mode too: unmet `conditions` refuse the submission and consume nothing, and a locked collection cannot be handed items at all.
 
 ## Internal placeholders
 
-These placeholders work inside this config's lore and messages.
+These placeholders work in this collection's `gui.lore` and `description`, and in the collection slots in `config.yml`.
 
 | Placeholder | Value |
 | --- | --- |
@@ -288,8 +289,10 @@ These placeholders work inside this config's lore and messages.
 | `%required%` | The count needed for the next tier |
 | `%percent%` | Progress toward the next tier, as a percentage |
 | `%description%` | The collection's `description` block |
-| `%rewards%` | The `reward-messages` for the tier being rendered |
-| `%player%` | The player's name |
+| `%next_tier%` / `%previous_tier%` | The tier after or before the current one. Add `_numeral` for Roman numerals |
+| `%collection_name%` | The collection's name |
+
+In the tier progression slots in `config.yml`, `%rewards%` shows the `reward-messages` for the tier being rendered. Plugin messages in `lang.yml` also get `%player%`, `%collection_id%` and `%tier_N%`, the tier offset by N, e.g. `%tier_-1%`.
 
 :::tip Troubleshooting
 - **Collection not showing up?** Check the file is in `collections/`, the ID has no capitals or hyphens, and `group` matches an existing group ID.
@@ -306,5 +309,5 @@ These placeholders work inside this config's lore and messages.
 ## Where to go next
 
 - **Group your collections:** [How to Make a Group](how-to-make-a-group) builds the categories players browse.
-- **Configure effects:** [Configuring an Effect](https://plugins.auxilor.io/effects/configuring-an-effect) covers the shared effects system.
-- **Default examples:** the shipped collection configs live [here](https://github.com/Auxilor/EcoCollections/tree/master/eco-core/core-plugin/src/main/resources/collections).
+- **Configure effects:** [Configuring an Effect](https://hub.auxilor.io/wiki/libreforge/configuring-an-effect) covers the shared effects system.
+- **Defaults:** the shipped collection configs live [here](https://github.com/Auxilor/EcoCollections/tree/master/eco-core/core-plugin/src/main/resources/collections).
