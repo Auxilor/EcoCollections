@@ -19,8 +19,13 @@ EcoCollections registers these PlaceholderAPI placeholders for use in any plugin
 | `%ecocollections_total_tiers%`                 | The player's total tiers across all collections.          |                              |
 | `%ecocollections_completed_count%`             | The number of collections the player has completed.       |                              |
 | `%ecocollections_unlocked_count%`              | The number of collections the player has unlocked.        |                              |
-| `%ecocollections_top_<n>_name%`                | The name of the #n player by total tiers. (n = 1-10)      |                              |
-| `%ecocollections_top_<n>_value%`               | The total tier count of the #n player. (n = 1-10)         |                              |
+| `%ecocollections_top_<N>_<name/tiers/amount>%` | The player at position N by total tiers, and their total tiers. | |
+| `%ecocollections_top_<id>_<N>_<name/count/amount>%` | The player at position N for one collection, and their count. | |
+| `%ecocollections_<id>_leaderboard_rank_display%` | The player's standing for the collection, as `#3` or a top percentage, set in eco's `leaderboards:` config. | |
+| `%ecocollections_<id>_leaderboard_tracked%` | How many players are ranked for the collection. | |
+| `%ecocollections_<id>_leaderboard_top_<N>_name%` / `_value%` | The name and count at position N for the collection. | |
+
+The leaderboard placeholders only exist while `leaderboards.enabled` is on in [Plugin Config](plugin-config).
 
 <hr/>
 

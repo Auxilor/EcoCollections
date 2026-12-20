@@ -25,12 +25,12 @@ manual-collect:
     - acacia_log
 
 # There are two ways to specify tier count requirements:
-#  1. A formula to calculate for infinite tiers
+#  1. A formula to calculate tiers up to a max tier
 #  2. A list of count requirements for each tier
 
 # Formula
-# tier-formula: (2 ^ %level%) * 25
-# max-tier: 100 # (Optional) The max tier, if not specified, there is no max tier
+# tier-formula: (2 ^ %tier%) * 25
+# max-tier: 100 # (Required with tier-formula) The max tier
 
 # List
 tier-requirements:
