@@ -8,16 +8,14 @@ sidebar_position: 5
 ## Default config.yml
 
 ```yaml
-# EcoCollections main config
-
 collections:
-  # Worlds where collections are disabled (count is not gained, GUI still works)
+  # Worlds where collections are disabled (count is not gained, GUI still works).
   disabled-worlds: []
 
-  # If true, count is not gained while AFK (requires eco AFK detection)
+  # If true, count is not gained while AFK (requires eco AFK detection).
   prevent-while-afk: true
 
-  # If true, creative/spectator mode players do not gain count
+  # If true, creative/spectator mode players do not gain count.
   prevent-while-creative: true
 
   # On plugin load, scan every count-method and log a warning if mine_block or
@@ -25,6 +23,7 @@ collections:
   # itself does not enforce filters — this only emits warnings.
   warn-on-missing-dupe-filter: true
 
+  # Manual collect mode: players submit items in the GUI instead of gaining count automatically.
   manual-collect-mode:
     # If true, players do not gain collection count automatically,
     # and the 'count-methods' option in each collection file is ignored.
@@ -33,10 +32,10 @@ collections:
     # If true, players cannot submit more items than the collection's max tier requires.
     prevent-over-count: true
 
-# GUI
+# GUI.
 gui:
   collections:
-    title: "&8Collections (%page%/%max_page%)" # Supports %page% and %max_page% placeholders
+    title: "&8Collections (%page%/%max_page%)" # Supports %page% and %max_page%.
     mask:
       materials:
         - black_stained_glass_pane
@@ -53,7 +52,7 @@ gui:
       location:
         row: 6
         column: 5
-      locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+      locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
     prev-page:
       item:
         active: arrow
@@ -64,7 +63,7 @@ gui:
       location:
         row: 6
         column: 4
-      locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+      locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
     next-page:
       item:
         active: arrow
@@ -75,7 +74,7 @@ gui:
       location:
         row: 6
         column: 6
-      locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+      locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
     page-change-sound:
       enabled: true
       sound: ui.button.click
@@ -84,7 +83,7 @@ gui:
     custom-slots: []
 
   group:
-    title: "&8%group_name% (%page%/%max_page%)" # Supports %group_name%, %page% and %max_page% placeholders
+    title: "&8%group_name% (%page%/%max_page%)" # Supports %group_name%, %page% and %max_page%.
     mask:
       materials:
         - black_stained_glass_pane
@@ -101,7 +100,7 @@ gui:
       location:
         row: 6
         column: 1
-      locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+      locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
     prev-page:
       item:
         active: arrow
@@ -112,7 +111,7 @@ gui:
       location:
         row: 6
         column: 4
-      locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+      locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
     next-page:
       item:
         active: arrow
@@ -123,14 +122,14 @@ gui:
       location:
         row: 6
         column: 6
-      locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+      locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
     collect-all:
       item: chest
       name: "&aCollect All"
       location:
         row: 6
         column: 5
-      locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+      locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
     page-change-sound:
       enabled: true
       sound: ui.button.click
@@ -139,7 +138,7 @@ gui:
     custom-slots: []
 
   detail:
-    title: "&8%collection_name% Collection (%page%/%max_page%)" # Supports %collection_name%, %page% and %max_page% placeholders
+    title: "&8%collection_name% Collection (%page%/%max_page%)" # Supports %collection_name%, %page% and %max_page%.
     mask:
       materials:
         - black_stained_glass_pane
@@ -154,7 +153,7 @@ gui:
       location:
         row: 1
         column: 5
-      locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+      locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
     # Progression slots define where tier indicators appear and how they look.
     # Pattern: 0 = empty, 1-9 then a-z define the order tiers are placed (left-to-right, top-to-bottom).
     progression-slots:
@@ -165,7 +164,7 @@ gui:
         - "0fghijkl0"
         - "0mnopqrs0"
         - "000000000"
-      # Max tier reached
+      # Max tier reached.
       completed:
         item: gold_block
         name: "&6Tier %tier_numeral% &8- &6&lMAXED"
@@ -175,7 +174,7 @@ gui:
           - ""
           - "&7Rewards:"
           - "%rewards%"
-      # Tier reached (but not max)
+      # Tier reached (but not max).
       reached:
         item: lime_stained_glass_pane
         name: "&aTier %tier_numeral%"
@@ -185,7 +184,7 @@ gui:
           - ""
           - "&7Rewards:"
           - "%rewards%"
-      # The next tier the player is working towards
+      # The next tier the player is working towards.
       in-progress:
         item: yellow_stained_glass_pane
         name: "&eTier %tier_numeral%"
@@ -195,7 +194,7 @@ gui:
           - ""
           - "&7Rewards:"
           - "%rewards%"
-      # Tiers not yet reachable
+      # Tiers not yet reachable.
       locked:
         item: red_stained_glass_pane
         name: "&7Tier %tier_numeral%"
@@ -215,7 +214,7 @@ gui:
         location:
           row: 6
           column: 4
-        locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+        locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
       next-page:
         item:
           active: arrow
@@ -226,14 +225,14 @@ gui:
         location:
           row: 6
           column: 6
-        locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+        locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
       back:
         item: barrier
         name: "&fCollections"
         location:
           row: 6
           column: 1
-        locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+        locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
       rank:
         enabled: true
         item: player_head
@@ -241,7 +240,7 @@ gui:
         location:
           row: 6
           column: 9
-        locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+        locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
       page-change-sound:
         enabled: true
         sound: ui.button.click
@@ -263,10 +262,10 @@ gui:
         - "&8Locked"
         - ""
         - "&7Unlock requirements:"
-        - "%unlock_requirements%"   # rendered from collection.unlockConditions.descriptions
+        - "%unlock_requirements%" # One line per unlock-conditions entry, from its description, or its id when it has none.
         - ""
         - "&cYou have not unlocked this collection."
-    # Sound played when a player clicks a locked collection
+    # Sound played when a player clicks a locked collection.
     click-sound:
       enabled: true
       sound: block.note_block.bass
@@ -274,8 +273,8 @@ gui:
       volume: 1.0
 
 leaderboards:
-  # Set to false to stop ranking collections entirely. Rank placeholders then resolve to
-  # top.empty-position and no scan is performed for this plugin.
+  # Set to false to stop ranking collections entirely. No leaderboard placeholders are
+  # registered and no scan is performed for this plugin.
   enabled: true
 
   # Collection leaderboards are ranked by eco's shared leaderboard service, so the refresh
@@ -283,7 +282,7 @@ leaderboards:
   # are configured server-wide in eco's own config.yml, under `leaderboards:`.
   show-in-group-gui: true
 
-# Messages on tier-up / completion / unlock (in addition to whatever the rewards do)
+# Messages on tier-up / completion / unlock (in addition to whatever the rewards do).
 messages:
   tier-up:
     enabled: true
@@ -337,7 +336,7 @@ messages:
 
 With `collections.manual-collect-mode.enabled: false` (the default), collections count automatically from their `count-methods` triggers. Set it to `true` and that flips: triggers are ignored server-wide, and players gain count by submitting items in the group GUI.
 
-The switch is global — it applies to every collection at once, and there is no per-collection override. What each collection accepts is set per-collection with `manual-collect.items`, covered in [How to Make a Collection](how-to-make-a-collection#manual-collect-items).
+The switch is global: it applies to every collection at once, and there is no per-collection override. What each collection accepts is set per-collection with `manual-collect.items`, covered in [How to Make a Collection](how-to-make-a-collection#manual-collect-items).
 
 | Setting | What it does |
 | --- | --- |
@@ -377,7 +376,7 @@ messages:
     subtitle: "&7Failed to meet conditions"
 
 lore:
-  # Appended to each collection's group-GUI lore while manual collect mode is on
+  # Appended to each collection's group-GUI lore while manual collect mode is on.
   manual-collect-one:
     - "&7Right Click: Collect One"
   manual-collect-all:
@@ -390,4 +389,4 @@ lore:
 
 - **Make a collection:** [How to Make a Collection](how-to-make-a-collection) covers the per-collection config.
 - **Group your collections:** [How to Make a Group](how-to-make-a-group) covers the categories players browse.
-- **Configure effects:** [Configuring an Effect](https://plugins.auxilor.io/effects/configuring-an-effect) covers the shared effects system.
+- **Configure effects:** [Configuring an Effect](https://hub.auxilor.io/wiki/libreforge/configuring-an-effect) covers the shared effects system.

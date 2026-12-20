@@ -7,8 +7,10 @@ Every EcoCollections command and the permission node it needs. Players open the 
 
 | Command                                                           | Description                             | Permission                           |
 |-------------------------------------------------------------------|-----------------------------------------|--------------------------------------|
-| `/collections`                                                    | Open the Collections GUI                | `ecocollections.command.collections` |
+| `/collections` (aliases `/coll`, `/collection`)                   | Open the Collections GUI                | `ecocollections.command.collections` |
 | `/collections <group>`                                            | Open a group's menu directly            | `ecocollections.command.collections` |
+| `/collections top [collection] [page]`                            | Show the leaderboard by total tiers, or for one collection | `ecocollections.command.top` |
+| `/ecocollections`                                                 | The base command                        | `ecocollections.command.ecocollections` |
 | `/ecocollections reload`                                          | Reloads the plugin                      | `ecocollections.command.reload`      |
 | `/ecocollections give <player> <collection> <amount>`             | Give a player collection count          | `ecocollections.command.give`        |
 | `/ecocollections set <count\|tier> <player> <collection> <value>` | Set a player's collection count or tier | `ecocollections.command.set`         |
@@ -16,6 +18,8 @@ Every EcoCollections command and the permission node it needs. Players open the 
 | `/ecocollections unlock <player> <collection>`                    | Force-unlock a collection for a player  | `ecocollections.command.unlock`      |
 | `/ecocollections leaderboard refresh [collection]`                | Refresh the collection leaderboard(s)   | `ecocollections.command.leaderboard` |
 | `/ecocollections open <player> <group>`                           | Open a group's menu for a player        | `ecocollections.command.open`        |
+
+`/collections`, `/collections top` and `/ecocollections` are for everyone by default; the rest are for operators. `ecocollections.command.*` grants every command, and `ecocollections.*` every permission.
 
 Both ways of opening a group still check the group's own `permission` against the player who would see the menu.
 
