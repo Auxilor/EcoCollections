@@ -1,10 +1,12 @@
 package wiki.ecohub.ecocollections.collections.service.progress
 
+import wiki.ecohub.core.platform.isTickThread
 import wiki.ecohub.ecocollections.api.event.CollectionCountSetEvent
 import wiki.ecohub.ecocollections.api.event.CollectionResetEvent
 import wiki.ecohub.ecocollections.collections.service.Collection
 import wiki.ecohub.ecocollections.collections.service.leaderboard.LeaderboardService
 import wiki.ecohub.ecocollections.core.event.EventDispatcher
+import org.bukkit.Bukkit
 import org.bukkit.OfflinePlayer
 
 /**
@@ -25,7 +27,8 @@ class ProgressAdminService(
         store.setTier(player, collection, tier)
         store.setCompleted(player, collection, tier == collection.maxTier)
         leaderboards.refresh(collection)
-        events.dispatch(CollectionCountSetEvent(player, collection, previousCount, count, tier))
+        val isAsync = !Bukkit.getServer().isTickThread()
+        events.dispatch(CollectionCountSetEvent(player, collection, previousCount, count, tier, isAsync))
     }
 
     /** Sets the count to what reaches [tier], clamped between 0 and the max tier. */
@@ -39,6 +42,6 @@ class ProgressAdminService(
     fun reset(player: OfflinePlayer, collection: Collection) {
         store.reset(player, collection)
         leaderboards.refresh(collection)
-        events.dispatch(CollectionResetEvent(player, collection))
+        events.dispatch(CollectionResetEvent(player, collection, isAsync = !Bukkit.getServer().isTickThread()))
     }
 }

@@ -1,7 +1,6 @@
 package wiki.ecohub.ecocollections.api.event
 
 import wiki.ecohub.ecocollections.api.collection.Collection
-import org.bukkit.Bukkit
 import org.bukkit.OfflinePlayer
 import org.bukkit.event.Event
 import org.bukkit.event.HandlerList
@@ -12,12 +11,13 @@ import org.bukkit.event.HandlerList
  *
  * @property player The player whose progress was reset.
  * @property collection The collection.
+ * @param isAsync Whether the event is fired off a server thread.
  */
-@Suppress("F010")
 class CollectionResetEvent(
     val player: OfflinePlayer,
-    val collection: Collection
-) : Event(!Bukkit.isPrimaryThread()) {
+    val collection: Collection,
+    isAsync: Boolean
+) : Event(isAsync) {
     override fun getHandlers(): HandlerList = HANDLERS
 
     /** Bukkit handler list holder. */

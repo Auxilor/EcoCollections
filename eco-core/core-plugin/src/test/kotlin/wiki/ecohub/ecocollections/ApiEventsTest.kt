@@ -16,7 +16,6 @@ import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 
-@Suppress("F010")
 class ApiEventsTest {
     private val player = mockk<OfflinePlayer>()
     private val collection = collection()
@@ -24,7 +23,7 @@ class ApiEventsTest {
     @BeforeEach
     fun mainThread() {
         mockkStatic(Bukkit::class)
-        every { Bukkit.isPrimaryThread() } returns true
+        every { Bukkit.getServer() } returns mockk { every { isPrimaryThread } returns true }
     }
 
     @AfterEach
@@ -39,7 +38,8 @@ class ApiEventsTest {
             collection = collection,
             previousCount = 4.0,
             count = 12.0,
-            tier = 1
+            tier = 1,
+            isAsync = false
         )
 
         assertSame(player, event.player)
@@ -52,7 +52,7 @@ class ApiEventsTest {
 
     @Test
     fun `reset carries collection`() {
-        val event = CollectionResetEvent(player, collection)
+        val event = CollectionResetEvent(player, collection, isAsync = false)
 
         assertSame(player, event.player)
         assertSame(collection, event.collection)
@@ -61,16 +61,14 @@ class ApiEventsTest {
 
     @Test
     fun `async off main thread`() {
-        every { Bukkit.isPrimaryThread() } returns false
-
-        assertTrue(CollectionResetEvent(player, collection).isAsynchronous)
-        val set = CollectionCountSetEvent(player, collection, previousCount = 0.0, count = 1.0, tier = 0)
+        assertTrue(CollectionResetEvent(player, collection, isAsync = true).isAsynchronous)
+        val set = CollectionCountSetEvent(player, collection, 0.0, count = 1.0, tier = 0, isAsync = true)
 
         assertTrue(set.isAsynchronous)
     }
 
     @Test
     fun `sync on main thread`() {
-        assertFalse(CollectionResetEvent(player, collection).isAsynchronous)
+        assertFalse(CollectionResetEvent(player, collection, isAsync = false).isAsynchronous)
     }
 }
