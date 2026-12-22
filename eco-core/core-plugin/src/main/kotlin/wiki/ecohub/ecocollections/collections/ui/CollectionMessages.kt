@@ -15,11 +15,11 @@ import wiki.ecohub.ui.text.formatEco
 /** The chat, title and sound messages under `messages` in config.yml, with their text in the lang file. */
 class CollectionMessages(private val plugin: EcoPlugin) : ProgressFeedback {
     override fun countGained(player: Player, collection: Collection, amount: Double) {
-        send(player, "count-up") { fill(it, player, collection, amount = amount) }
+        send(player, "count-up") { fill(it, player, collection, Gain(amount = amount)) }
     }
 
     override fun tierReached(player: Player, collection: Collection, previousTier: Int, tier: Int) {
-        send(player, "tier-up") { fill(it, player, collection, previousTier, tier) }
+        send(player, "tier-up") { fill(it, player, collection, Gain(previousTier = previousTier, tier = tier)) }
     }
 
     override fun completed(player: Player, collection: Collection) {
@@ -65,15 +65,7 @@ class CollectionMessages(private val plugin: EcoPlugin) : ProgressFeedback {
         PlayableSound.create(config.getSubsection("messages.$message.sound"))?.playTo(player)
     }
 
-    @Suppress("LongParameterList")
-    private fun fill(
-        message: String,
-        player: Player,
-        collection: Collection,
-        previousTier: Int? = null,
-        tier: Int? = null,
-        amount: Double? = null
-    ): String {
+    private fun fill(message: String, player: Player, collection: Collection, gain: Gain = Gain()): String {
         var result = message.replaceEach(
             "%player%" to player.name,
             "%collection_name%" to collection.name,
@@ -82,23 +74,26 @@ class CollectionMessages(private val plugin: EcoPlugin) : ProgressFeedback {
             "%max_tier_numeral%" to collection.maxTier.toNumeral()
         )
 
-        if (previousTier != null) {
+        if (gain.previousTier != null) {
             result = result.replaceEach(
-                "%previous_tier%" to previousTier.toString(),
-                "%previous_tier_numeral%" to previousTier.toNumeral()
+                "%previous_tier%" to gain.previousTier.toString(),
+                "%previous_tier_numeral%" to gain.previousTier.toNumeral()
             )
         }
 
-        if (tier != null) {
-            result = ProgressionPlaceholders.inject(text = result, type = "tier", value = tier)
+        if (gain.tier != null) {
+            result = ProgressionPlaceholders.inject(text = result, type = "tier", value = gain.tier)
         }
 
-        if (amount != null) {
-            result = result.replace(oldValue = "%amount%", newValue = amount.toLong().toString())
+        if (gain.amount != null) {
+            result = result.replace(oldValue = "%amount%", newValue = gain.amount.toLong().toString())
         }
 
         return result.formatEco(player, formatPlaceholders = true)
     }
+
+    /** What the player just gained; a value left out is not filled in. */
+    private data class Gain(val previousTier: Int? = null, val tier: Int? = null, val amount: Double? = null)
 
     private companion object {
         const val TITLE_FADE_IN = 10
