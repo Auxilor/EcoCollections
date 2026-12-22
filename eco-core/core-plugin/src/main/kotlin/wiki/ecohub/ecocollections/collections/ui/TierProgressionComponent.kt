@@ -32,7 +32,7 @@ class TierProgressionComponent(
         ceil(tier.toDouble() / levelsPerPage.coerceAtLeast(1)).toInt().coerceAtLeast(1)
 
     override fun getLevelState(player: Player, level: Int): LevelState =
-        LevelState.of(level, store.tier(player, collection.keys))
+        LevelState.from(level, store.tier(player, collection.keys))
 
     override fun getLevelItem(player: Player, menu: Menu, level: Int, levelState: LevelState): ItemStack {
         val configKey = getConfigKey(level, levelState)

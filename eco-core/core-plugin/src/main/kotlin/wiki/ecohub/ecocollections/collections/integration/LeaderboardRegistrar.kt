@@ -7,7 +7,7 @@ import wiki.ecohub.ecocollections.collections.service.progress.ProgressStore
 import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.modules.leaderboards.leaderboard.Leaderboard
 import wiki.ecohub.modules.leaderboards.leaderboard.Leaderboards
-import wiki.ecohub.modules.leaderboards.placeholder.registerCategoryTopPlaceholders
+import wiki.ecohub.modules.leaderboards.placeholder.registerCategoryPlaceholders
 import wiki.ecohub.modules.leaderboards.placeholder.registerStandardPlaceholders
 import wiki.ecohub.modules.leaderboards.placeholder.registerTopPlaceholders
 import wiki.ecohub.ui.text.formatEco
@@ -46,7 +46,7 @@ class LeaderboardRegistrar(
 
         if (enabled) {
             totals.registerTopPlaceholders(plugin, emptyPosition, listOf("tiers", "amount"))
-            registerCategoryTopPlaceholders(plugin, emptyPosition, listOf("count", "amount")) { id ->
+            registerCategoryPlaceholders(plugin, emptyPosition, listOf("count", "amount")) { id ->
                 collections.getCollection(id)?.let(leaderboards::boardOf)
             }
         }
