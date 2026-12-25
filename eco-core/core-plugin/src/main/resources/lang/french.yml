@@ -17,6 +17,7 @@ messages:
   no-permission: "&cTu n'as pas la permission de faire ça !"
   not-player: "&cCette commande ne peut être exécutée que par un joueur !"
   reloaded: "Rechargé en %time%ms ! %count% collections chargées."
+  no-such-collection: "&cAucune collection avec l'ID &e%id%&c."
   tier-up:
     chat: "&6&lPALIER DE COLLECTION ATTEINT ! &r&f%collection_name% &7→ &e%tier_numeral%"
     title: "&6&l%collection_name%"

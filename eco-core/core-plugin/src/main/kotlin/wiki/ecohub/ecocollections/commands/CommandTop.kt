@@ -13,7 +13,7 @@ import wiki.ecohub.modules.leaderboards.command.topSubcommand
 internal fun CommandBuilder<CommandSender>.topCommand(plugin: EcoPlugin, services: CommandServices) {
     topSubcommand(
         permission = "ecocollections.command.top",
-        invalidKey = "commands.no-such-collection",
+        invalidKey = "no-such-collection",
         ids = services::collectionIds,
         listing = { id ->
             services.collections.getCollection(id)?.let { amounts(services.leaderboards.boardOf(it), it.name) }

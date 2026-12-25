@@ -17,6 +17,7 @@ messages:
   no-permission: "&cDazu hast du keine Berechtigung!"
   not-player: "&cDieser Befehl kann nur von einem Spieler ausgeführt werden!"
   reloaded: "In %time%ms neu geladen! %count% Sammlungen geladen."
+  no-such-collection: "&cKeine Sammlung mit der ID &e%id%&c."
   tier-up:
     chat: "&6&lSAMMLUNGSSTUFE AUFGESTIEGEN! &r&f%collection_name% &7→ &e%tier_numeral%"
     title: "&6&l%collection_name%"

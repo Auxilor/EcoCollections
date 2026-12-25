@@ -17,6 +17,7 @@ messages:
   no-permission: "&cYou don't have permission to do that!"
   not-player: "&cThis command can only be run by a player!"
   reloaded: "Reloaded in %time%ms! Loaded %count% collections."
+  no-such-collection: "&cNo collection with id &e%id%&c."
   tier-up:
     chat: "&6&lCOLLECTION TIER UP! &r&f%collection_name% &7→ &e%tier_numeral%"
     title: "&6&l%collection_name%"

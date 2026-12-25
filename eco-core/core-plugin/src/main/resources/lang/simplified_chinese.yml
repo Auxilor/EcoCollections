@@ -17,6 +17,7 @@ messages:
   no-permission: "&c你没有权限这样做！"
   not-player: "&c该命令只能由玩家执行！"
   reloaded: "已在 %time%ms 内重载！已加载 %count% 个收藏。"
+  no-such-collection: "&c没有 ID 为 &e%id%&c 的收藏。"
   tier-up:
     chat: "&6&l收藏阶级提升！&r&f%collection_name% &7→ &e%tier_numeral%"
     title: "&6&l%collection_name%"

@@ -17,6 +17,7 @@ messages:
   no-permission: "&c¡No tienes permiso para hacer eso!"
   not-player: "&c¡Este comando solo puede usarlo un jugador!"
   reloaded: "¡Recargado en %time%ms! %count% colecciones cargadas."
+  no-such-collection: "&cNo hay ninguna colección con el ID &e%id%&c."
   tier-up:
     chat: "&6&l¡SUBISTE DE NIVEL DE COLECCIÓN! &r&f%collection_name% &7→ &e%tier_numeral%"
     title: "&6&l%collection_name%"
