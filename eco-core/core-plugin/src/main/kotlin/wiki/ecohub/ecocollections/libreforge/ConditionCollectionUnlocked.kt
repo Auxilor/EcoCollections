@@ -24,12 +24,6 @@ class ConditionCollectionUnlocked(
         require(
             name = "collection",
             message = "You must specify the collection!",
-            getter = Config::getString
-        ) {
-            collections.getCollection(it.lowercase()) != null
-        }
-        describe(
-            "collection",
             description = "The collection to check the unlock status of.",
             type = ArgType.STRING
         )

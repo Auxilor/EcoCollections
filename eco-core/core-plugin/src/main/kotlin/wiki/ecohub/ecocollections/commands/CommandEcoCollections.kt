@@ -16,8 +16,7 @@ internal fun EcoPlugin.ecoCollectionsCommand(services: CommandServices, navigati
     unlockCommand(services)
     reloadSubcommand(
         "ecocollections.command.reload",
-        "count" to { services.collections.getCollections().size },
-        key = "commands.reloaded"
+        "count" to { services.collections.getCollections().size }
     )
     leaderboardCommand(services)
     openCommand(services, navigation)

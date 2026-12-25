@@ -31,11 +31,17 @@ class ProgressAdminService(
         events.dispatch(CollectionCountSetEvent(player, collection, previousCount, count, tier, isAsync))
     }
 
-    /** Sets the count to what reaches [tier], clamped between 0 and the max tier. */
-    fun setTier(player: OfflinePlayer, collection: Collection, tier: Int) {
+    /**
+     * Sets the count to what reaches [tier], clamped between 0 and the max tier.
+     *
+     * @return The tier set.
+     */
+    fun setTier(player: OfflinePlayer, collection: Collection, tier: Int): Int {
         val clamped = tier.coerceIn(minimumValue = 0, maximumValue = collection.maxTier)
 
         setCount(player, collection, collection.rules.requirements.countFor(clamped))
+
+        return clamped
     }
 
     /** Count, tier, completion and unlock back to their defaults. */

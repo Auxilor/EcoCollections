@@ -16,6 +16,7 @@ messages:
   prefix: "&f[&6EcoCollections&f] "
   no-permission: "&cNie masz do tego uprawnień!"
   not-player: "&cTej komendy może użyć tylko gracz!"
+  reloaded: "Przeładowano w %time%ms! Wczytano kolekcje: %count%."
   tier-up:
     chat: "&6&lNOWY POZIOM KOLEKCJI! &r&f%collection_name% &7→ &e%tier_numeral%"
     title: "&6&l%collection_name%"
@@ -56,7 +57,6 @@ top:
     - "%lines%"
 
 commands:
-  reloaded: "Przeładowano w %time%ms! Wczytano kolekcje: %count%."
   give-success: "&aDodano &e%amount% &ado kolekcji &e%collection% &agracza &e%player%&a."
   set-success: "&aUstawiono licznik &e%collection% &agracza &e%player%&a na &e%amount%&a."
   settier-success: "&aUstawiono poziom &e%collection% &agracza &e%player%&a na &e%tier%&a."

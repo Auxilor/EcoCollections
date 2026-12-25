@@ -63,12 +63,12 @@ class ProgressAdminServiceTest {
 
     @Test
     fun `set tier is clamped`() {
-        admin.setTier(player, collection, 9)
+        assertEquals(3, admin.setTier(player, collection, 9))
 
         assertEquals(30.0, fake.count)
         assertEquals(3, fake.tier)
 
-        admin.setTier(player, collection, -1)
+        assertEquals(0, admin.setTier(player, collection, -1))
 
         assertEquals(0.0, fake.count)
         assertEquals(0, fake.tier)

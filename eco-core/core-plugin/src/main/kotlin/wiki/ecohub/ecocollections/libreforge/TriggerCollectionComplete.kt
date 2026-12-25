@@ -14,7 +14,8 @@ object TriggerCollectionComplete : Trigger("complete_collection") {
 
     override val parameters = setOf(
         TriggerParameter.PLAYER,
-        TriggerParameter.LOCATION
+        TriggerParameter.LOCATION,
+        TriggerParameter.EVENT
     )
 
     override val parameterDescriptions = mapOf(

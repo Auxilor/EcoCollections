@@ -33,12 +33,6 @@ class EffectUnlockCollection(
         require(
             name = "collection",
             message = "You must specify the collection!",
-            getter = Config::getString
-        ) {
-            collections.getCollection(it.lowercase()) != null
-        }
-        describe(
-            "collection",
             description = "The collection to unlock for the player.",
             type = ArgType.STRING
         )

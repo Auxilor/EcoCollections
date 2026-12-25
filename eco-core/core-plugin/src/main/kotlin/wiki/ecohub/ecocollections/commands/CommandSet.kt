@@ -40,11 +40,11 @@ internal fun CommandBuilder<CommandSender>.setCommand(services: CommandServices)
             )
         } else {
             val tier = value.toIntOrNull() ?: reject("&cInvalid tier: $value")
-            services.admin.setTier(target, collection, tier)
+            val newTier = services.admin.setTier(target, collection, tier)
             sender.sendMessage(
                 message(
                     "commands.settier-success",
-                    "tier" to tier.toString(),
+                    "tier" to newTier.toString(),
                     "player" to playerName,
                     "collection" to collection.name
                 )

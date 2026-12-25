@@ -16,6 +16,7 @@ messages:
   prefix: "&f[&6EcoCollections&f] "
   no-permission: "&cBunu yapmak için iznin yok!"
   not-player: "&cBu komut yalnızca bir oyuncu tarafından kullanılabilir!"
+  reloaded: "%time%ms içinde yeniden yüklendi! %count% koleksiyon yüklendi."
   tier-up:
     chat: "&6&lKOLEKSİYON KADEMESİ ATLANDI! &r&f%collection_name% &7→ &e%tier_numeral%"
     title: "&6&l%collection_name%"
@@ -56,7 +57,6 @@ top:
     - "%lines%"
 
 commands:
-  reloaded: "%time%ms içinde yeniden yüklendi! %count% koleksiyon yüklendi."
   give-success: "&a&e%player%&a adlı oyuncunun &e%collection% &akoleksiyonuna &e%amount% &aeklendi."
   set-success: "&a&e%player%&a adlı oyuncunun &e%collection% &asayısı &e%amount%&a olarak ayarlandı."
   settier-success: "&a&e%player%&a adlı oyuncunun &e%collection% &akademesi &e%tier%&a olarak ayarlandı."
