@@ -292,7 +292,7 @@ These placeholders work in this collection's `gui.lore` and `description`, and i
 | `%next_tier%` / `%previous_tier%` | The tier after or before the current one. Add `_numeral` for Roman numerals |
 | `%collection_name%` | The collection's name |
 
-In the tier progression slots in `config.yml`, `%rewards%` shows the `reward-messages` for the tier being rendered. Plugin messages in `lang.yml` also get `%player%`, `%collection_id%` and `%tier_N%`, the tier offset by N, e.g. `%tier_-1%`.
+In the tier progression slots in `config.yml`, `%rewards%` shows the `reward-messages` for the tier being rendered. Plugin messages in your language file also get `%player%`, `%collection_id%` and `%tier_N%`, the tier offset by N, e.g. `%tier_-1%`.
 
 :::tip Troubleshooting
 - **Collection not showing up?** Check the file is in `collections/`, the ID has no capitals or hyphens, and `group` matches an existing group ID.
