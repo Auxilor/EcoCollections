@@ -94,7 +94,7 @@ class CollectionIcons(
         val count = context.store.count(player, collection)
         val lore = collection.display.lore.flatMap { line ->
             if (line.contains("%description%")) collection.display.description else listOf(line)
-        }.map { StringUtils.format(context.text.fill(it, collection, tier, count)) }.toMutableList()
+        }.map { StringUtils.format(context.text.fill(it, collection, tier, count), player) }.toMutableList()
 
         if (manualCollect) {
             val lang = context.plugin.langYml
