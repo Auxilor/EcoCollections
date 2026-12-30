@@ -80,7 +80,7 @@ class CollectionMenu(
 
             meta.setDisplayName(StringUtils.format(collection.name))
             val description = collection.display.description.map {
-                StringUtils.format(text.fill(it, collection, tier, count), player)
+                StringUtils.format(text.fill(it, collection, tier, count))
             }
 
             meta.lore = description + listOf("", StringUtils.format(text.rankLine(player, collection)))
