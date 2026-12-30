@@ -279,6 +279,8 @@ Both gates apply in manual collect mode too: unmet `conditions` refuse the submi
 
 These placeholders work in this collection's `gui.lore` and `description`, and in the collection slots in `config.yml`.
 
+`gui.lore` and `description` also accept any [PlaceholderAPI](placeholderapi) placeholder, filled in for the player viewing the menu.
+
 | Placeholder | Value |
 | --- | --- |
 | `%tier%` | The player's current tier |
