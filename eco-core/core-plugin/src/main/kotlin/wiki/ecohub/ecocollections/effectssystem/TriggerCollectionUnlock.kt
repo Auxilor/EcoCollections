@@ -1,14 +1,14 @@
-package wiki.ecohub.ecocollections.libreforge
+package wiki.ecohub.ecocollections.effectssystem
 
-import wiki.ecohub.ecocollections.api.event.PlayerCollectionCompleteEvent
 import org.bukkit.event.EventHandler
+import wiki.ecohub.ecocollections.api.event.PlayerCollectionUnlockEvent
 import wiki.ecohub.game.entity.toDispatcher
 import wiki.ecohub.rules.trigger.Trigger
 import wiki.ecohub.rules.trigger.TriggerData
 import wiki.ecohub.rules.trigger.TriggerParameter
 
-object TriggerCollectionComplete : Trigger("complete_collection") {
-    override val description = "Fires when the player completes all tiers of a collection."
+object TriggerCollectionUnlock : Trigger("unlock_collection") {
+    override val description = "Fires when the player unlocks a collection."
 
     override val categories = setOf("player")
 
@@ -19,11 +19,11 @@ object TriggerCollectionComplete : Trigger("complete_collection") {
     )
 
     override val parameterDescriptions = mapOf(
-        TriggerParameter.LOCATION to "The player's location when the collection was completed."
+        TriggerParameter.LOCATION to "The player's location when the collection was unlocked."
     )
 
     @EventHandler(ignoreCancelled = true)
-    fun handle(event: PlayerCollectionCompleteEvent) {
+    fun handle(event: PlayerCollectionUnlockEvent) {
         this.dispatch(
             event.player.toDispatcher(),
             TriggerData(

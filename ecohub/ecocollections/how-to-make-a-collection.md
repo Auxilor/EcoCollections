@@ -3,7 +3,7 @@ title: "How to Make a Collection"
 sidebar_position: 1
 ---
 
-A **collection** rewards a player for repeatedly doing one thing, like mining acacia logs or killing zombies. It counts a libreforge **trigger**, advances the player through **tiers** as their count climbs, and runs **effects** at each tier. This page covers making one from scratch.
+A **collection** rewards a player for repeatedly doing one thing, like mining acacia logs or killing zombies. It counts a **trigger**, advances the player through **tiers** as their count climbs, and runs **effects** at each tier. This page covers making one from scratch.
 
 ## Quick start
 
@@ -172,11 +172,11 @@ tier-requirements:
 
 ### Count methods
 
-Count methods decide what adds to the player's count. Each takes a libreforge **trigger** and optional **filters** to narrow what qualifies.
+Count methods decide what adds to the player's count. Each takes a **trigger** and optional **filters** to narrow what qualifies.
 
 ```yaml
 count-methods:
-  - trigger: mine_block # Any libreforge trigger.
+  - trigger: mine_block # Any trigger.
     filters:
       player_placed: false # Ignore player-placed blocks, to stop dupe farming.
       blocks:
@@ -252,7 +252,7 @@ takes no placeholders of its own - `%tier%` there is the player's current tier, 
 max tier.
 
 :::danger Effects are their own system
-Effects, conditions, and filters are a shared libreforge system documented separately. To configure them:
+Effects, conditions, and filters are part of the shared effects system documented separately. To configure them:
 
 - [Configuring an Effect](https://ecohub.wiki/wiki/eco/configuring-an-effect)
 - [Configuring an Effect Chain](https://ecohub.wiki/wiki/eco/configuring-a-chain)

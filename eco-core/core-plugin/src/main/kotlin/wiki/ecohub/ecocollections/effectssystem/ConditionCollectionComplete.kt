@@ -1,12 +1,12 @@
-package wiki.ecohub.ecocollections.libreforge
+package wiki.ecohub.ecocollections.effectssystem
 
-import wiki.ecohub.ecocollections.collections.service.CollectionService
-import wiki.ecohub.ecocollections.collections.service.progress.ProgressStore
 import org.bukkit.entity.Player
 import wiki.ecohub.config.ArgType
 import wiki.ecohub.config.Config
 import wiki.ecohub.config.arguments
 import wiki.ecohub.core.registry.NoCompileData
+import wiki.ecohub.ecocollections.collections.service.CollectionService
+import wiki.ecohub.ecocollections.collections.service.progress.ProgressStore
 import wiki.ecohub.rules.condition.Condition
 import wiki.ecohub.rules.holder.Dispatcher
 import wiki.ecohub.rules.holder.ProvidedHolder

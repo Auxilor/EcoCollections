@@ -1,8 +1,12 @@
 package wiki.ecohub.ecocollections
 
+import org.bukkit.entity.Player
+import org.bukkit.event.Listener
+import org.bukkit.plugin.ServicePriority
+import wiki.ecohub.config.category.NativeConfigCategory
+import wiki.ecohub.core.command.EcoCommand
+import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.ecocollections.api.EcoCollectionsApi
-import wiki.ecohub.ecocollections.api.collection.Collection as CollectionApi
-import wiki.ecohub.ecocollections.api.group.CollectionGroup as CollectionGroupApi
 import wiki.ecohub.ecocollections.collections.integration.CollectionLevelling
 import wiki.ecohub.ecocollections.collections.integration.CollectionLoader
 import wiki.ecohub.ecocollections.collections.integration.CollectionPlaceholders
@@ -34,6 +38,9 @@ import wiki.ecohub.ecocollections.core.placeholders.PlaceholderRegistrar
 import wiki.ecohub.ecocollections.core.registry.CategoryOptions
 import wiki.ecohub.ecocollections.core.registry.ConfigDrivenRegistry
 import wiki.ecohub.ecocollections.display.MenuNavigation
+import wiki.ecohub.ecocollections.effectssystem.EffectsSystemRegistrations
+import wiki.ecohub.ecocollections.effectssystem.TriggerCollectionComplete
+import wiki.ecohub.ecocollections.effectssystem.TriggerCollectionUnlock
 import wiki.ecohub.ecocollections.groups.integration.GroupLoader
 import wiki.ecohub.ecocollections.groups.integration.MissingGroupWarnings
 import wiki.ecohub.ecocollections.groups.service.CollectionGroup
@@ -42,18 +49,11 @@ import wiki.ecohub.ecocollections.groups.ui.CollectionIcons
 import wiki.ecohub.ecocollections.groups.ui.CollectionsMenu
 import wiki.ecohub.ecocollections.groups.ui.GroupMenu
 import wiki.ecohub.ecocollections.groups.ui.GroupMenuContext
-import wiki.ecohub.ecocollections.libreforge.LibreforgeRegistrations
-import wiki.ecohub.ecocollections.libreforge.TriggerCollectionComplete
-import wiki.ecohub.ecocollections.libreforge.TriggerCollectionUnlock
-import org.bukkit.entity.Player
-import org.bukkit.event.Listener
-import org.bukkit.plugin.ServicePriority
-import wiki.ecohub.config.category.NativeConfigCategory
-import wiki.ecohub.core.command.EcoCommand
-import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.provider.metrics.EcoMetricsChart
 import wiki.ecohub.rules.trigger.Trigger
 import wiki.ecohub.ui.text.StringUtils
+import wiki.ecohub.ecocollections.api.collection.Collection as CollectionApi
+import wiki.ecohub.ecocollections.api.group.CollectionGroup as CollectionGroupApi
 
 /** Composition root: wiring only. */
 class EcoCollectionsPlugin : EcoPlugin() {
@@ -119,7 +119,7 @@ class EcoCollectionsPlugin : EcoPlugin() {
     )
 
     override fun handleEnable() {
-        LibreforgeRegistrations(this, levelling, collections, store, unlocks).register()
+        EffectsSystemRegistrations(this, levelling, collections, store, unlocks).register()
 
         server.servicesManager.register(
             EcoCollectionsApi::class.java,
