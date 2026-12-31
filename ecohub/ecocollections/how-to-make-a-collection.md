@@ -205,7 +205,7 @@ manual-collect:
 Leaving this out, or leaving it empty, means the collection accepts nothing and can never be progressed while manual collect mode is on.
 
 :::warning Items must match exactly
-An item in the player's inventory only counts if it matches the configured item exactly, meta included. A renamed, enchanted, or otherwise modified acacia log will **not** match plain `acacia_log`. To accept a custom item, list its own ID (ItemsAdder, Oraxen, Nexo, and CustomModelData items all work through the [Item Lookup System](https://hub.auxilor.io/wiki/eco/the-item-lookup-system-the-item-lookup-system)).
+An item in the player's inventory only counts if it matches the configured item exactly, meta included. A renamed, enchanted, or otherwise modified acacia log will **not** match plain `acacia_log`. To accept a custom item, list its own ID (ItemsAdder, Oraxen, Nexo, and CustomModelData items all work through the [Item Lookup System](https://ecohub.wiki/wiki/eco/the-item-lookup-system-the-item-lookup-system)).
 :::
 
 ### Effects
@@ -254,8 +254,8 @@ max tier.
 :::danger Effects are their own system
 Effects, conditions, and filters are a shared libreforge system documented separately. To configure them:
 
-- [Configuring an Effect](https://hub.auxilor.io/wiki/libreforge/configuring-an-effect)
-- [Configuring an Effect Chain](https://hub.auxilor.io/wiki/libreforge/configuring-a-chain)
+- [Configuring an Effect](https://ecohub.wiki/wiki/eco/configuring-an-effect)
+- [Configuring an Effect Chain](https://ecohub.wiki/wiki/eco/configuring-a-chain)
 :::
 
 ### Reward messages and conditions
@@ -311,5 +311,5 @@ In the tier progression slots in `config.yml`, `%rewards%` shows the `reward-mes
 ## Where to go next
 
 - **Group your collections:** [How to Make a Group](how-to-make-a-group) builds the categories players browse.
-- **Configure effects:** [Configuring an Effect](https://hub.auxilor.io/wiki/libreforge/configuring-an-effect) covers the shared effects system.
+- **Configure effects:** [Configuring an Effect](https://ecohub.wiki/wiki/eco/configuring-an-effect) covers the shared effects system.
 - **Defaults:** the shipped collection configs live [here](https://github.com/Auxilor/EcoCollections/tree/master/eco-core/core-plugin/src/main/resources/collections).
