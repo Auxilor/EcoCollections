@@ -5,13 +5,15 @@ import wiki.ecohub.ecocollections.collections.service.Collection
 import wiki.ecohub.ecocollections.display.MenuNavigation
 import org.bukkit.entity.Player
 import wiki.ecohub.game.item.Items
+import wiki.ecohub.game.item.setLoreText
+import wiki.ecohub.game.item.setNameText
 import wiki.ecohub.game.sound.PlayableSound
 import wiki.ecohub.modules.menus.helper.onLeftClick
 import wiki.ecohub.modules.menus.helper.onRightClick
 import wiki.ecohub.modules.menus.helper.onShiftRightClick
 import wiki.ecohub.modules.menus.helper.slot
 import wiki.ecohub.modules.menus.slot.Slot
-import wiki.ecohub.ui.text.StringUtils
+import wiki.ecohub.ui.text.expandLines
 
 /** The icons in a group menu. [reopen] opens the group menu again on a page, after a click changed something. */
 class CollectionIcons(
@@ -37,12 +39,7 @@ class CollectionIcons(
     /** The Collect All button, for [collections] the player has unlocked. */
     fun collectAll(player: Player, collections: List<Collection>, reopen: (Int) -> Unit): Slot {
         val item = Items.lookup(config.getString("gui.group.collect-all.item")).getItem().clone()
-        val meta = item.itemMeta
-
-        if (meta != null) {
-            meta.setDisplayName(StringUtils.format(config.getString("gui.group.collect-all.name")))
-            item.itemMeta = meta
-        }
+        item.setNameText(config.getString("gui.group.collect-all.name"), player)
 
         return slot(item) {
             onLeftClick { _, _, _, menu ->
@@ -59,14 +56,10 @@ class CollectionIcons(
         reopen: (Int) -> Unit
     ): Slot {
         val item = collection.display.icon.getItem().clone()
-        val meta = item.itemMeta
         val manualCollect = context.manualCollect.isEnabled
 
-        if (meta != null) {
-            meta.setDisplayName(StringUtils.format(collection.name))
-            meta.lore = unlockedLore(player, collection, tier, showRank, manualCollect)
-            item.itemMeta = meta
-        }
+        item.setNameText(collection.display.text.name, player)
+        item.setLoreText(unlockedLore(player, collection, tier, showRank, manualCollect), player)
 
         return slot(item) {
             onLeftClick { _, _, _, _ ->
@@ -92,18 +85,18 @@ class CollectionIcons(
         manualCollect: Boolean
     ): List<String> {
         val count = context.store.count(player, collection)
-        val lore = collection.display.lore.flatMap { line ->
-            if (line.contains("%description%")) collection.display.description else listOf(line)
-        }.map { StringUtils.format(context.text.fill(it, collection, tier, count)) }.toMutableList()
+        val lore = collection.display.text.lore
+            .expandLines("%description%" to { collection.display.text.description })
+            .map { context.text.fill(it, collection, tier, count) }
+            .toMutableList()
 
         if (manualCollect) {
             val lang = context.plugin.langYml
-            lore += (lang.getStrings("lore.manual-collect-one") + lang.getStrings("lore.manual-collect-all"))
-                .map { StringUtils.format(it) }
+            lore += lang.getStrings("lore.manual-collect-one") + lang.getStrings("lore.manual-collect-all")
         }
 
         if (showRank) {
-            lore += StringUtils.format(context.text.rankLine(player, collection))
+            lore += context.text.rankLine(player, collection)
         }
 
         return lore
@@ -111,21 +104,14 @@ class CollectionIcons(
 
     private fun locked(player: Player, collection: Collection, reopen: (Int) -> Unit): Slot {
         val item = Items.lookup(config.getString("gui.locked.icon.item")).getItem().clone()
-        val meta = item.itemMeta
         val clickSound = PlayableSound.create(config.getSubsection("gui.locked.click-sound"))
 
-        if (meta != null) {
-            val requirementLine = context.plugin.langYml.getString("placeholders.unlock-requirement-line")
-            val requirements = collection.rules.unlock.descriptions.map {
-                requirementLine.replace(oldValue = "%requirement%", newValue = it)
-            }
-
-            meta.setDisplayName(StringUtils.format(config.getString("gui.locked.icon.name")))
-            meta.lore = config.getStrings("gui.locked.icon.lore").flatMap { line ->
-                if (line.contains("%unlock_requirements%")) requirements else listOf(line)
-            }.map { StringUtils.format(it) }
-            item.itemMeta = meta
-        }
+        item.setNameText(config.getString("gui.locked.icon.name"), player)
+        item.setLoreText(
+            config.getStrings("gui.locked.icon.lore")
+                .expandLines("%unlock_requirements%" to { requirements(collection) }),
+            player
+        )
 
         return slot(item) {
             onLeftClick { _, _, _, menu ->
@@ -135,6 +121,14 @@ class CollectionIcons(
                     clickSound?.playTo(player)
                 }
             }
+        }
+    }
+
+    private fun requirements(collection: Collection): List<String> {
+        val requirementLine = context.plugin.langYml.getString("placeholders.unlock-requirement-line")
+
+        return collection.rules.unlock.descriptions.map {
+            requirementLine.replace(oldValue = "%requirement%", newValue = it)
         }
     }
 

@@ -3,6 +3,7 @@ package wiki.ecohub.ecocollections
 import wiki.ecohub.ecocollections.api.collection.Collection as CollectionApi
 import wiki.ecohub.ecocollections.collections.service.CollectionService
 import wiki.ecohub.ecocollections.display.MenuPosition
+import wiki.ecohub.ecocollections.display.MenuText
 import wiki.ecohub.ecocollections.groups.service.CollectionGroup
 import wiki.ecohub.ecocollections.groups.service.GroupDisplay
 import io.mockk.every
@@ -71,7 +72,7 @@ fun group(id: String, permission: String = "", hidden: Boolean = false): Collect
     display = GroupDisplay(
         icon = mockk(),
         position = MenuPosition(row = 1, column = 1, page = 1),
-        lore = emptyList(),
+        text = MenuText(name = "", lore = emptyList()),
         isHidden = hidden
     )
 )

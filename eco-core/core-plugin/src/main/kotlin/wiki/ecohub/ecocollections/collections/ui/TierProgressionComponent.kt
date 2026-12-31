@@ -6,11 +6,14 @@ import org.bukkit.entity.Player
 import org.bukkit.inventory.ItemStack
 import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.game.item.Items
+import wiki.ecohub.game.item.setLoreText
+import wiki.ecohub.game.item.setNameText
 import wiki.ecohub.math.toNumeral
 import wiki.ecohub.modules.menus.component.LevelComponent
 import wiki.ecohub.modules.menus.component.LevelState
 import wiki.ecohub.modules.menus.menu.Menu
-import wiki.ecohub.ui.text.StringUtils
+import wiki.ecohub.ui.text.expandLines
+import wiki.ecohub.ui.text.replaceEach
 import kotlin.math.ceil
 
 /** One icon per tier, laid out by `gui.detail.progression-slots.pattern`. */
@@ -38,27 +41,13 @@ class TierProgressionComponent(
         val configKey = getConfigKey(level, levelState)
 
         val tierItem = Items.lookup(plugin.configYml.getString("$configKey.item")).getItem().clone()
-        val meta = tierItem.itemMeta ?: return tierItem
-
         val placeholders = getPlaceholders(player, level)
+        val lore = plugin.configYml.getStrings("$configKey.lore")
+            .expandLines("%rewards%" to { collection.rewards.messages.forTier(level) })
+            .map { it.replaceEach(placeholders) }
 
-        meta.setDisplayName(
-            StringUtils.format(plugin.configYml.getString("$configKey.name").applyPlaceholders(placeholders))
-        )
-
-        val rewardMessages = collection.rewards.messages.forTier(level).map {
-            StringUtils.format(it.applyPlaceholders(placeholders))
-        }
-
-        meta.lore = plugin.configYml.getStrings("$configKey.lore").flatMap { line ->
-            if (line.contains("%rewards%")) {
-                val margin = line.length - line.trimStart().length
-                rewardMessages.map { " ".repeat(margin) + it }
-            } else {
-                listOf(StringUtils.format(line.applyPlaceholders(placeholders)))
-            }
-        }
-        tierItem.itemMeta = meta
+        tierItem.setNameText(plugin.configYml.getString("$configKey.name").replaceEach(placeholders), player)
+        tierItem.setLoreText(lore, player)
 
         return tierItem
     }
@@ -84,10 +73,7 @@ class TierProgressionComponent(
             "%count%" to playerCount.toLong().toString(),
             "%required%" to requirements.countFor(level).toLong().toString(),
             "%percent%" to requirements.percentOf(level, playerCount).toString(),
-            "%collection_name%" to collection.name
+            "%collection_name%" to collection.display.text.name
         )
     }
-
-    private fun String.applyPlaceholders(placeholders: List<Pair<String, String>>): String =
-        placeholders.fold(this) { text, (placeholder, value) -> text.replace(oldValue = placeholder, newValue = value) }
 }

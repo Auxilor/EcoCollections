@@ -2,10 +2,10 @@ package wiki.ecohub.ecocollections.collections.ui
 
 import wiki.ecohub.ecocollections.collections.service.Collection
 import wiki.ecohub.ecocollections.collections.service.leaderboard.LeaderboardService
-import wiki.ecohub.ecocollections.core.text.replaceEach
 import org.bukkit.entity.Player
 import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.math.toNumeral
+import wiki.ecohub.ui.text.replaceEach
 
 /** Collection lore text: the tier placeholders and the leaderboard rank line. */
 class CollectionText(
@@ -34,7 +34,7 @@ class CollectionText(
             "%count%" to count.toLong().toString(),
             "%required%" to required,
             "%percent%" to requirements.percentToNext(tier, count).toString(),
-            "%collection_name%" to collection.name
+            "%collection_name%" to collection.display.text.name
         )
     }
 

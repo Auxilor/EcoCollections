@@ -3,6 +3,7 @@ package wiki.ecohub.ecocollections.groups.integration
 import wiki.ecohub.ecocollections.core.error.LoadContext
 import wiki.ecohub.ecocollections.core.registry.ConfigLoader
 import wiki.ecohub.ecocollections.display.MenuPosition
+import wiki.ecohub.ecocollections.display.MenuText
 import wiki.ecohub.ecocollections.groups.service.CollectionGroup
 import wiki.ecohub.ecocollections.groups.service.GroupDisplay
 import wiki.ecohub.config.Config
@@ -20,7 +21,7 @@ class GroupLoader : ConfigLoader<CollectionGroup> {
                 column = config.getInt("gui.position.column"),
                 page = config.getInt("gui.position.page").coerceAtLeast(1)
             ),
-            lore = config.getStrings("gui.lore"),
+            text = MenuText(name = config.getString("name"), lore = config.getStrings("gui.lore")),
             isHidden = config.getBool("gui.hidden")
         )
     )

@@ -2,7 +2,6 @@ package wiki.ecohub.ecocollections.collections.ui
 
 import wiki.ecohub.ecocollections.collections.service.Collection
 import wiki.ecohub.ecocollections.collections.service.progress.ProgressFeedback
-import wiki.ecohub.ecocollections.core.text.replaceEach
 import org.bukkit.Bukkit
 import org.bukkit.entity.Player
 import wiki.ecohub.core.plugin.EcoPlugin
@@ -11,6 +10,7 @@ import wiki.ecohub.math.toNumeral
 import wiki.ecohub.modules.progression.placeholder.ProgressionPlaceholders
 import wiki.ecohub.ui.text.StringUtils
 import wiki.ecohub.ui.text.formatEco
+import wiki.ecohub.ui.text.replaceEach
 
 /** The chat, title and sound messages under `messages` in config.yml, with their text in the lang file. */
 class CollectionMessages(private val plugin: EcoPlugin) : ProgressFeedback {

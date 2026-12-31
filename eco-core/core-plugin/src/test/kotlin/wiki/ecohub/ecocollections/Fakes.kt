@@ -12,6 +12,7 @@ import wiki.ecohub.ecocollections.core.event.EventDispatcher
 import wiki.ecohub.ecocollections.core.registry.ConfigDrivenRegistry
 import wiki.ecohub.ecocollections.core.persistence.CollectionKeys
 import wiki.ecohub.ecocollections.display.MenuPosition
+import wiki.ecohub.ecocollections.display.MenuText
 import io.mockk.every
 import io.mockk.mockk
 import org.bukkit.event.Cancellable
@@ -39,8 +40,7 @@ fun collection(
         groupId = groupId,
         icon = mockk(),
         position = MenuPosition(row = 1, column = 1, page = 1),
-        lore = emptyList(),
-        description = emptyList(),
+        text = MenuText(name = "", lore = emptyList()),
         visibility = Visibility(hideWhenLocked = false, hideBeforeTier1 = false)
     ),
     rules = CollectionRules(TierRequirements(requirements), emptyList(), unlock, progress, emptyList()),

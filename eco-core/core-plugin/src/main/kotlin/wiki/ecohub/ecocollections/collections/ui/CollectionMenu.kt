@@ -6,6 +6,8 @@ import wiki.ecohub.ecocollections.display.MenuNavigation
 import org.bukkit.entity.Player
 import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.game.item.Items
+import wiki.ecohub.game.item.setLoreText
+import wiki.ecohub.game.item.setNameText
 import wiki.ecohub.game.sound.PlayableSound
 import wiki.ecohub.modules.menus.helper.addCustomSlots
 import wiki.ecohub.modules.menus.helper.addPageChanger
@@ -72,33 +74,21 @@ class CollectionMenu(
 
     private fun buildCenterSlot(player: Player, collection: Collection): Slot {
         val iconItem = collection.display.icon.getItem().clone()
-        val meta = iconItem.itemMeta
+        val tier = store.tier(player, collection.keys)
+        val count = store.count(player, collection)
+        val description = collection.display.text.description.map { text.fill(it, collection, tier, count) }
 
-        if (meta != null) {
-            val tier = store.tier(player, collection.keys)
-            val count = store.count(player, collection)
-
-            meta.setDisplayName(StringUtils.format(collection.name))
-            val description = collection.display.description.map {
-                StringUtils.format(text.fill(it, collection, tier, count))
-            }
-
-            meta.lore = description + listOf("", StringUtils.format(text.rankLine(player, collection)))
-            iconItem.itemMeta = meta
-        }
+        iconItem.setNameText(collection.display.text.name, player)
+        iconItem.setLoreText(description + listOf("", text.rankLine(player, collection)), player)
 
         return slot(iconItem)
     }
 
     private fun buildRankSlot(player: Player, collection: Collection): Slot {
         val rankItem = Items.lookup(plugin.configYml.getString("gui.detail.buttons.rank.item")).getItem().clone()
-        val meta = rankItem.itemMeta
 
-        if (meta != null) {
-            meta.setDisplayName(StringUtils.format(plugin.configYml.getString("gui.detail.buttons.rank.name")))
-            meta.lore = listOf(StringUtils.format(text.rankLine(player, collection)))
-            rankItem.itemMeta = meta
-        }
+        rankItem.setNameText(plugin.configYml.getString("gui.detail.buttons.rank.name"), player)
+        rankItem.setLoreText(listOf(text.rankLine(player, collection)), player)
 
         return slot(rankItem)
     }

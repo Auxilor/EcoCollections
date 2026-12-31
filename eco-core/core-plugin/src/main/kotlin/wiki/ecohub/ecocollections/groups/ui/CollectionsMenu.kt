@@ -1,12 +1,13 @@
 package wiki.ecohub.ecocollections.groups.ui
 
 import wiki.ecohub.ecocollections.collections.service.progress.ProgressStore
-import wiki.ecohub.ecocollections.core.text.replaceEach
 import wiki.ecohub.ecocollections.display.MenuNavigation
 import wiki.ecohub.ecocollections.groups.service.CollectionGroup
 import wiki.ecohub.ecocollections.groups.service.GroupService
 import org.bukkit.entity.Player
 import wiki.ecohub.core.plugin.EcoPlugin
+import wiki.ecohub.game.item.setLoreText
+import wiki.ecohub.game.item.setNameText
 import wiki.ecohub.game.sound.PlayableSound
 import wiki.ecohub.modules.menus.helper.addCustomSlot
 import wiki.ecohub.modules.menus.helper.addPage
@@ -21,6 +22,7 @@ import wiki.ecohub.modules.menus.helper.setMask
 import wiki.ecohub.modules.menus.helper.slot
 import wiki.ecohub.modules.menus.slot.Slot
 import wiki.ecohub.ui.text.StringUtils
+import wiki.ecohub.ui.text.replaceEach
 
 /** Every group, from `gui.collections` in config.yml. */
 class CollectionsMenu(
@@ -80,19 +82,14 @@ class CollectionsMenu(
 
     private fun icon(player: Player, group: CollectionGroup): Slot {
         val item = group.display.icon.getItem().clone()
-        val meta = item.itemMeta
+        val collections = groups.getCollectionsIn(group)
+        val progress = plugin.langYml.getString("groups.progress").replaceEach(
+            "%maxed%" to collections.count { store.isCompleted(player, it) }.toString(),
+            "%total%" to collections.size.toString()
+        )
 
-        if (meta != null) {
-            val collections = groups.getCollectionsIn(group)
-            val progress = plugin.langYml.getString("groups.progress").replaceEach(
-                "%maxed%" to collections.count { store.isCompleted(player, it) }.toString(),
-                "%total%" to collections.size.toString()
-            )
-
-            meta.setDisplayName(StringUtils.format(group.name))
-            meta.lore = group.display.lore.map { StringUtils.format(it) } + listOf("", StringUtils.format(progress))
-            item.itemMeta = meta
-        }
+        item.setNameText(group.display.text.name, player)
+        item.setLoreText(group.display.text.lore + listOf("", progress), player)
 
         return slot(item) {
             onLeftClick { _, _, _, _ ->
