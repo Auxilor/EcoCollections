@@ -1,12 +1,12 @@
-package wiki.ecohub.ecocollections.libreforge
+package wiki.ecohub.ecocollections.effectssystem
 
-import wiki.ecohub.ecocollections.collections.service.CollectionService
-import wiki.ecohub.ecocollections.collections.service.progress.ProgressStore
-import wiki.ecohub.ecocollections.collections.service.progress.UnlockService
 import wiki.ecohub.config.ArgType
 import wiki.ecohub.config.Config
 import wiki.ecohub.config.arguments
 import wiki.ecohub.core.registry.NoCompileData
+import wiki.ecohub.ecocollections.collections.service.CollectionService
+import wiki.ecohub.ecocollections.collections.service.progress.ProgressStore
+import wiki.ecohub.ecocollections.collections.service.progress.UnlockService
 import wiki.ecohub.rules.effect.Effect
 import wiki.ecohub.rules.trigger.TriggerData
 import wiki.ecohub.rules.trigger.TriggerParameter
